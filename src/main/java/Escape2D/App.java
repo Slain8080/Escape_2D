@@ -4,9 +4,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-import Escape2D.Enemies.Enemy;
+import Escape2D.enemies.Enemy;
 
-public class App extends ActionEvent implements ActionListener{
+public class App implements ActionListener{
 
     private Player player;
 
@@ -14,14 +14,17 @@ public class App extends ActionEvent implements ActionListener{
     private ArrayList<Enemy> enemiesToAdd; // list of enemies to add (for avoiding issues by editing main list in several files at once) 
     private ArrayList<Enemy> enemiesToDelete; // list of enemies to remove (also for avoiding such issues) 
 
-    public App() {
+    public App() { 
         enemies = new ArrayList<>(); // init enemy list 
-        player = new Player(); // init player
+        player = new Player(this); // init player
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) { // basically resolves one turn
+    public void actionPerformed(ActionEvent e) { // resolves one turn
         resolveEnemySpawnAndDeath();
+
+        player.takeTurn(); 
+
         for(Enemy enemy : enemies) {
             enemy.takeTurn();
         }

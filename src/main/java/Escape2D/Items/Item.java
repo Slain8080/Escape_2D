@@ -1,4 +1,4 @@
-package Escape2D.Items;
+package Escape2D.items;
 
 import Escape2D.Entity;
 
@@ -11,7 +11,7 @@ public abstract class Item {
     }
 
     public void use() {
-
+        owner.removeItem(this);
     }
 
     

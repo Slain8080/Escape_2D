@@ -1,19 +1,20 @@
 package Escape2D;
 
+import Escape2D.Constants.PlayerConstants;
+
 public class Player extends Entity {
 
-    private App world;
-    
-
     public Player(App app) {
-        this.world = app;
-
+        super(app);
+        this.hitPoints = PlayerConstants.baseHealth;
+        this.damage = PlayerConstants.baseDamage;
+        this.moveSpeed = PlayerConstants.baseSpeed;
     }
 
 
     @Override
     public void takeTurn() {
-
+        
     }
 
     @Override

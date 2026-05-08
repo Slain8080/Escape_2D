@@ -6,14 +6,15 @@ import Escape2D.items.Item;
 
 public abstract class Entity {
 
-    App world;
+    protected App world;
 
-    double hitPoints;
-    int moveSpeed;
+    protected int hitPoints;
+    protected int damage;
+    protected int moveSpeed;
 
-    int xPos, yPos; // tile location
+    protected int xPos, yPos; // tile location
 
-    ArrayList<Item> items;
+    protected ArrayList<Item> items;
 
 
     public Entity(App world) {

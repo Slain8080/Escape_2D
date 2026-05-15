@@ -2,8 +2,6 @@ package Escape2D;
 
 import java.util.ArrayList;
 
-import Escape2D.Items.Item;
-
 public abstract class Entity {
 
     protected App world;

@@ -1,6 +1,5 @@
-package Escape2D.Enemies;
+package Escape2D;
 
-import Escape2D.App;
 import Escape2D.Constants.EnemyConstants;
 
 public class Ranged extends Enemy
@@ -27,6 +26,17 @@ public class Ranged extends Enemy
             case 'D':
             this.move(0,-1);
             break;
+            case 'L':
+            this.move(-1,0);
+            break;
+            case 'R':
+            this.move(1,0);
+            break;
+        }
+        Player p=world.getPlayer();
+        if(p.getDistance(this)<=2)
+        {
+            p.damage(1);
         }
     }
 }

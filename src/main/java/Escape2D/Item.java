@@ -1,6 +1,4 @@
-package Escape2D.Items;
-
-import Escape2D.Entity;
+package Escape2D;
 
 public abstract class Item {
 

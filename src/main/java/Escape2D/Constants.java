@@ -36,7 +36,7 @@ public class Constants {
                                 borderThickness = 15, // goes around window, and around game screen
                                 tileSize = 30, // tiles are squares of this size side length (in pixels)
                                 windowWidth = 900, // 30 tiles wide
-                                windowHeight = 600; // 20 tiles high (total tiles = 600) TODO: ... oh wow 600 ...
+                                windowHeight = 600; // 20 tiles high (total tiles = 600) TODO: 600 may be too many
     }
 
 

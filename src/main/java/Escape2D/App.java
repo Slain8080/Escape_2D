@@ -8,7 +8,9 @@ import Escape2D.enemies.Enemy;
 
 public class App implements ActionListener{
 
+    private long seed;
     private Player player;
+    private Map map;
 
     private ArrayList<Enemy> enemies; // list of enemies that will have enemies added and removed often
     private ArrayList<Enemy> enemiesToAdd; // list of enemies to add (for avoiding issues by editing main list in several files at once) 
@@ -17,6 +19,9 @@ public class App implements ActionListener{
     public App() { 
         enemies = new ArrayList<>(); // init enemy list 
         player = new Player(this); // init player
+
+        seed = System.currentTimeMillis(); 
+        map = new Map(this, seed);
     }
 
     @Override

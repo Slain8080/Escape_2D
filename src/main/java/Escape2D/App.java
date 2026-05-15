@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-import Escape2D.enemies.Enemy;
+import Escape2D.Enemies.Enemy;
 
 public class App implements ActionListener{
 
@@ -33,6 +33,10 @@ public class App implements ActionListener{
         for(Enemy enemy : enemies) {
             enemy.takeTurn();
         }
+    }
+    public Player getPlayer()
+    {
+        return player;
     }
 
     public void removeEnemy(Enemy enemy) { // schedule removing enemies for next tick

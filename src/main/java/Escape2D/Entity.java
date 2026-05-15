@@ -2,7 +2,7 @@ package Escape2D;
 
 import java.util.ArrayList;
 
-import Escape2D.items.Item;
+import Escape2D.Items.Item;
 
 public abstract class Entity {
 
@@ -29,8 +29,9 @@ public abstract class Entity {
 
     }
 
-    public void move() {
-
+    public void move(int x,int y) {
+        xPos +=x;
+        yPos +=y;
     }
 
     public void damage(int dmg) {
@@ -39,7 +40,15 @@ public abstract class Entity {
     }
 
     public void removeItem(Item item) {
-
+        items.remove(item);
+    }
+    public int getX()
+    {
+        return xPos;
+    }
+    public int getY()
+    {
+        return yPos;
     }
 }
 

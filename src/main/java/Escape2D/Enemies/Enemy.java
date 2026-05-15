@@ -3,7 +3,6 @@ package Escape2D.Enemies;
 import Escape2D.App;
 import Escape2D.Entity;
 import Escape2D.Player;
-import Escape2D.Player.*;
 
 public abstract class Enemy extends Entity {
 

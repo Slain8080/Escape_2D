@@ -1,4 +1,4 @@
-package Escape2D.items;
+package Escape2D.Items;
 
 import Escape2D.Entity;
 

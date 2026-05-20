@@ -25,9 +25,10 @@ public class Constants {
     public class DrawingConstants {
         public enum TileType {
             EMPTY,
-            ENEMY,
             ITEM,
-            WALL
+            WALL,
+            FAST,
+            RANGED
         } // use TileType.values()[i] to get i'th item, use TileType.ordinal() to get i
 
         public final static int hozScreenBound = 50, // gap between window bprder and screen border on sides

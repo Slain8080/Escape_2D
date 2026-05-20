@@ -4,8 +4,8 @@ import Escape2D.Constants.PlayerConstants;
 
 public class Player extends Entity {
 
-    public Player(App app) {
-        super(app);
+    public Player(App app, int x, int y) {
+        super(app, x, y);
         this.hitPoints = PlayerConstants.baseHealth;
         this.damage = PlayerConstants.baseDamage;
         this.moveSpeed = PlayerConstants.baseSpeed;

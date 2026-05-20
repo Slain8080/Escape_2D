@@ -1,12 +1,13 @@
 package Escape2D;
 
+import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-import Escape2D.Enemies.Enemy;
+import javax.swing.JPanel; // TODO: This
 
-public class App implements ActionListener{
+public class App extends JPanel implements ActionListener{
 
     private long seed;
     private Player player;
@@ -18,22 +19,39 @@ public class App implements ActionListener{
 
     public App() { 
         enemies = new ArrayList<>(); // init enemy list 
-        player = new Player(this); // init player
+        // player = new Player(this); // init player
 
         seed = System.currentTimeMillis(); 
         map = new Map(this, seed);
     }
 
+    public static void main(String[] args) {
+        App app = new App();
+        
+    }
+
     @Override
     public void actionPerformed(ActionEvent e) { // resolves one turn
-        resolveEnemySpawnAndDeath();
+        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
+        repaint(); // refresh graphics before turn
 
-        player.takeTurn(); 
+        player.takeTurn(); // moving, using items
 
-        for(Enemy enemy : enemies) {
+        for(Enemy enemy : enemies) { // moving enemies after turn
             enemy.takeTurn();
         }
     }
+
+    @Override
+    public void paint(Graphics g) {
+        // Draw Map -- Includes Enemies, Player, Items, Tiles
+        for (MapTile[] tileRow : map.tileGrid) {
+            for (MapTile tile : tileRow) {
+                tile.draw(g);
+            }
+        }
+    }
+
     public Player getPlayer()
     {
         return player;

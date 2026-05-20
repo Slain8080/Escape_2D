@@ -4,11 +4,13 @@ import Escape2D.Constants.EnemyConstants;
 
 public class Ranged extends Enemy
 {
-    public Ranged(App app) {
-        super(app);
+    public Ranged(App app, int x, int y) {
+        super(app, x, y);
         this.hitPoints = EnemyConstants.rangeHealth;
         this.damage = EnemyConstants.rangeDamage;
         this.moveSpeed = EnemyConstants.rangeMove;
+
+        
     }
     public void move()
     {

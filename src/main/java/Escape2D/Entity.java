@@ -1,5 +1,6 @@
 package Escape2D;
 
+import java.awt.Graphics;
 import java.util.ArrayList;
 
 public abstract class Entity {
@@ -15,21 +16,20 @@ public abstract class Entity {
     protected ArrayList<Item> items;
 
 
-    public Entity(App world) {
+    public Entity(App world, int x, int y) {
         this.world = world;
+
+        this.xPos = x;
+        this.yPos = y;
     }
 
     public void takeTurn() {
 
     }
 
-    public void draw() {
-
-    }
-
     public void move(int x,int y) {
-        xPos +=x;
-        yPos +=y;
+        xPos += x;
+        yPos += y;
     }
 
     public void damage(int dmg) {

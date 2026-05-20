@@ -31,15 +31,22 @@ public class Map {
             int y = random.nextInt(20 - 6) + 3; // not on the edge
             int d = (int)Math.sqrt(x * x + y * y);
             
-            for (int[] p : keyPoints) {
-                if (!(p[0] == x && p[1] == y)) { // as long as its not a duplicate, add it
-                    int[] point = {x, y, d};
-                    keyPoints.set(pointID, point);
-                }
-            } // need this for later line math so dont get div by zero. 
-        }
+            boolean add = true;
+            if (!keyPoints.isEmpty()) {
+                for (int[] p : keyPoints) { // never runs when there is nothing in it
+                    if (p[0] == x && p[1] == y) { // as long as its not a duplicate, add it
+                        add = false;
+                        break;
+                    }
+                } // need this for later line math so dont get div by zero. 
+            }
+            if (add) {
+                int[] point = {x, y, d};
+                keyPoints.add(point);
+            }
+        } // TODO make use seed
 
-        // Sort by distance
+        // Sort by distance // TODO SORTING BY Y NOT DISTANCE!!!
         for (int i = 0; i < n; i ++) {
             for (int j = 1; j < n - i; j++) {
                 if (keyPoints.get(j - 1)[2] > keyPoints.get(j)[2]) {
@@ -67,12 +74,16 @@ public class Map {
                     else if (dist < 7) {
                         type = TileType.EMPTY; // guarantee a reasonably clear path through
                     } else if (dist < 12) {
-
-                        if (random.nextDouble() < 0.05) // Chance to be an enemy
-                            type = TileType.ENEMY;
-                        else if (random.nextDouble() < 0.05) // Chance to be an item
+                        double roll = random.nextDouble();
+                        if (roll < 0.05 * (1 / 2)) { // chance to be a Fast
+                            type = TileType.FAST;
+                        }
+                        else if (roll < 0.05 * (2 / 2)) {  // Chance to be a Ranged
+                            type = TileType.RANGED;
+                        }
+                        else if (roll < 0.10) // Chance to be an item
                             type = TileType.ITEM;
-                        else if (random.nextDouble() < 0.05) // Chance to be a wall
+                        else if (roll < 0.15) // Chance to be a wall
                             type = TileType.WALL;
                         else 
                             type = TileType.EMPTY;
@@ -82,7 +93,7 @@ public class Map {
                         // TODO: Make path care about closeness to array edge
                     }
 
-                    tileGrid[y][x] = new MapTile(type);
+                    tileGrid[y][x] = new MapTile(world, type, x, y);
                 }
             }
         } // please please work

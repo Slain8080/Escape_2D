@@ -4,8 +4,8 @@ import Escape2D.Constants.PlayerConstants;
 
 public class Player extends Entity {
 
-    public Player(App app, int x, int y) {
-        super(app, x, y);
+    public Player(App world, int x, int y) {
+        super(world, x, y);
         this.hitPoints = PlayerConstants.baseHealth;
         this.damage = PlayerConstants.baseDamage;
         this.moveSpeed = PlayerConstants.baseSpeed;
@@ -17,16 +17,35 @@ public class Player extends Entity {
         
     }
 
+
     @Override
     public void move(int x,int y) {
 
     }
+
+
     public double getDistance(Entity enemy)
     {
-        return Math.sqrt(Math.pow((enemy.getX()-this.xPos),2)+Math.pow((enemy.getY()-this.yPos),2));
+        int dx = enemy.getX()-this.xPos;
+        int dy = enemy.getY()-this.yPos;
+
+        return Math.sqrt((dx * dx) + (dy * dy));
     }
+
     public double getDistance(int x,int y)
     {
-        return Math.sqrt(Math.pow((x-this.xPos),2)+Math.pow((y-this.yPos),2));
+        int dx = x-this.xPos;
+        int dy = y-this.yPos;
+
+        return Math.sqrt((dx * dx) + (dy * dy));
+    }
+
+
+    @Override
+    public void damage(int dmg) {
+        super.damage(dmg);
+        if(hitPoints <= 0) {
+            world.resetGame();
+        }    
     }
 }

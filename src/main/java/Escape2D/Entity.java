@@ -1,6 +1,5 @@
 package Escape2D;
 
-import java.awt.Graphics;
 import java.util.ArrayList;
 
 public abstract class Entity {
@@ -22,6 +21,7 @@ public abstract class Entity {
         this.xPos = x;
         this.yPos = y;
     }
+    
 
     public void takeTurn() {
 

@@ -8,7 +8,7 @@ import Escape2D.Ranged;
 import Escape2D.Fast;
 import Escape2D.Constants.DrawingConstants.TileType;
 
-public class MapTile { // TODO: Consider changing into an abstract, with extensions for enemies/walls/etc
+public class MapTile { 
     
     private TileType type;
     private final int x, y;
@@ -34,6 +34,10 @@ public class MapTile { // TODO: Consider changing into an abstract, with extensi
 
     public void draw(Graphics g) {
         switch (type) {
+            case PLAYER : {
+                drawTile(g, x, y, Color.BLUE);
+                break;
+            }
             case EMPTY : {
                 drawTile(g, x, y, Color.BLACK);
                 break;
@@ -63,8 +67,8 @@ public class MapTile { // TODO: Consider changing into an abstract, with extensi
 
     public void drawTile(Graphics g, int x, int y, Color colour) {
         g.setColor(colour);
-        g.fillRect (hozScreenBound + x * tileSize,
-                    topScreenBound + y * tileSize,
+        g.fillRect (borderThickness + x * tileSize,
+                    borderThickness + y * tileSize,
                     tileSize, 
                     tileSize
                    );

@@ -36,7 +36,7 @@ public class Ranged extends Enemy
         Player p=world.getPlayer();
         if(p.getDistance(this)<=2)
         {
-            p.damage(1);
+            p.damage(this.damage);
         }
     }
 }

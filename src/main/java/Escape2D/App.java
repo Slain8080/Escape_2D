@@ -1,12 +1,12 @@
 package Escape2D;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 import java.util.ArrayList;
 
-import Escape2D.Enemies.Enemy;
+import Escape2D.Enemy;
 
-public class App implements ActionListener{
+public class App implements ActionListener, KeyListener
+{
 
     private long seed;
     private Player player;
@@ -34,11 +34,60 @@ public class App implements ActionListener{
             enemy.takeTurn();
         }
     }
+    public long getSeed()
+    {
+        return seed;
+    }
+    public void setSeed(long s)
+    {
+        this.seed=s;
+    }
+    public void keyPressed(KeyEvent e)
+    {
+        Player p=getPlayer();
+        int c=e.getKeyCode();
+        if(c==KeyEvent.VK_A)
+        {
+            p.move(-1,0);
+            Save.actionSave(c);
+        }else if(c==KeyEvent.VK_D)
+        {
+            p.move(1,0);
+            Save.actionSave(c);
+        }else if(c==KeyEvent.VK_W)
+        {
+            p.move(0,-1);
+            Save.actionSave(c);
+        }else if(c==KeyEvent.VK_S)
+        {
+            p.move(0,1);
+            Save.actionSave(c);
+        }else if(c==KeyEvent.VK_J)
+        {
+            p.items.get(0).use();
+            Save.actionSave(c);
+        }else if(c==KeyEvent.VK_K)
+        {
+            p.items.get(1).use();
+            Save.actionSave(c);
+        }else if(c==KeyEvent.VK_L)
+        {
+            p.items.get(2).use();
+            Save.actionSave(c);
+        }
+    }
+    public void keyReleased(KeyEvent e)
+    {
+
+    }
+    public void keyTyped(KeyEvent e)
+    {
+
+    }
     public Player getPlayer()
     {
         return player;
     }
-
     public void removeEnemy(Enemy enemy) { // schedule removing enemies for next tick
         enemiesToDelete.add(enemy);
     }
@@ -52,5 +101,9 @@ public class App implements ActionListener{
         for (Enemy e : enemiesToAdd) {
             enemies.add(e);
         }
+    }
+    public Map getMap()
+    {
+        return map;
     }
 }

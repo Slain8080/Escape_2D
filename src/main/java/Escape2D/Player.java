@@ -20,7 +20,7 @@ public class Player extends Entity {
 
     @Override
     public void move(int x,int y) {
-
+        
     }
 
 
@@ -39,7 +39,6 @@ public class Player extends Entity {
 
         return Math.sqrt((dx * dx) + (dy * dy));
     }
-
 
     @Override
     public void damage(int dmg) {

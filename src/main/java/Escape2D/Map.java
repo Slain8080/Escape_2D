@@ -80,19 +80,21 @@ public class Map {
                     if (x == 0 || x == tileGrid[y].length - 1 || y == 0 || y == tileGrid.length - 1) {
                         type = TileType.WALL; // make sure there are walls around the map
                     }
-                    else if (dist < 2) {
+                    else if (x == keyPoints.get(keyPoints.size() - 1).x && y == keyPoints.get(keyPoints.size() - 1).y) {
+                        type = TileType.END;
+                    } else if (dist < 2) {
                         type = TileType.EMPTY; // guarantee a reasonably clear path through
                     } else if (dist < 12) {
                         double roll = random.nextDouble();
-                        if (roll < 0.05 * (1 / 2)) { // chance to be a Fast
+                        if (roll < 0.05 * (1.0 / 2.0)) { // chance to be a Fast
                             type = TileType.FAST;
                         }
-                        else if (roll < 0.05 * (2 / 2)) {  // Chance to be a Ranged
+                        else if (roll < 0.05 * (2.0 / 2.0)) {  // Chance to be a Ranged
                             type = TileType.RANGED;
                         }
                         else if (roll < 0.10) // Chance to be an item
                             type = TileType.ITEM;
-                        else if (roll < 0.15) // Chance to be a wall
+                        else if (roll < 0.30) // Chance to be a wall
                             type = TileType.WALL;
                         else 
                             type = TileType.EMPTY;
@@ -122,7 +124,7 @@ public class Map {
         double numerator /* 2xArea */ = Math.abs(ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
         double denominator /* Base Length */ = Math.sqrt(((bx - ax) * (bx - ax) + (by - ay) * (by - ay)));
 
-        return numerator / denominator; // 1 line solution seems pretty good // TODO Use vector math 
+        return numerator / denominator; 
     } 
     public static double distFromLine(Point a, Point b, Point c) {
         double numerator = Math.abs(a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
@@ -130,18 +132,5 @@ public class Map {
 
         return numerator / denominator;
     }
-
-    // Prev Method: if(AC + CB == AB) return true;
-    // https://stackoverflow.com/questions/17692922/check-whether-a-point-x-y-is-on-the-line-between-two-other-points 
-    // double AB = Math.sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay));
-    // double AC = Math.sqrt((cx - ax) * (cx - ax) + (cy - ay) * (cy - ay));
-    // double CB = Math.sqrt((bx - cx) * (bx - cx) + (by - cy) * (by - cy));
-
-    // double error = Math.abs((AC + CB) - AB);
-    // if(error < 2)
-    //     return true;
-    // return false;
-    // surely there is a better way to do this
-    
 }
 

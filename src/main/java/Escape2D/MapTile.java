@@ -34,6 +34,10 @@ public class MapTile {
 
     public void draw(Graphics g) {
         switch (type) {
+            case END : {
+                drawTile(g, x, y, Color.YELLOW);
+                break;
+            }
             case PLAYER : {
                 drawTile(g, x, y, Color.BLUE);
                 break;

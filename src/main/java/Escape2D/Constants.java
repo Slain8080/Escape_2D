@@ -29,7 +29,10 @@ public class Constants {
             ITEM,
             WALL,
             FAST,
-            RANGED
+            RANGED,
+            START,
+            END,
+            PATH
         } // use TileType.values()[i] to get i'th item, use TileType.ordinal() to get i
 
         public final static int bottomScreenBound = 250, // space for UI under the game screen

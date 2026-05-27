@@ -38,7 +38,8 @@ public class Player {
     public void draw() {
 
     }
-    public double getDistance(Enemy enemy)
+    
+    public double getDistance(EnemyTile enemy)
     {
         return Math.sqrt(Math.pow((enemy.getX()-this.xPos),2)+Math.pow((enemy.getY()-this.yPos),2));
     }

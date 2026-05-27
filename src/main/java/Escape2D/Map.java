@@ -8,12 +8,12 @@ import Escape2D.Constants.DrawingConstants.TileType;
 
 public class Map {
 
-    App world; 
+    App app; 
     Random random;
     MapTile[][] tileGrid;
 
     public Map(App app, long seed) {
-        world = app;
+        this.app = app;
         random = new Random(seed);
         tileGrid = new MapTile[DrawingConstants.windowWidth / DrawingConstants.tileSize][DrawingConstants.windowHeight / DrawingConstants.tileSize];
 
@@ -82,7 +82,7 @@ public class Map {
                         // TODO: Make path care about closeness to array edge
                     }
 
-                    tileGrid[y][x] = new MapTile(type);
+                    tileGrid[y][x] = new MapTile(this, x, y); // TODO Fix this
                 }
             }
         } // please please work

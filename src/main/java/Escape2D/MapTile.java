@@ -3,40 +3,37 @@ package Escape2D;
 import java.awt.Color;
 import java.awt.Graphics;
 
-import Escape2D.Constants.DrawingConstants.*;
+import static Escape2D.Constants.DrawingConstants.*;
 import Escape2D.Constants.DrawingConstants.TileType;
 
 public class MapTile {
     
-    public TileType type;
+    protected Map world;
+    protected int x, y;
 
-    public MapTile(TileType type) {
-        this.type = type;
+    public MapTile(Map world, int x, int y) {
+        this.world = world;
+        this.x = x;
+        this.y = y;
     }
 
     public void draw(Graphics g) {
-        switch (type) {
-            case EMPTY : {
-                g.setColor(Color.BLACK);
-                //g.fillRect(hozScreenBound);
-                break;
-            }
-            case ENEMY : {
+        
+    }
 
-                break;
-            }
-            case ITEM : {
+    public int getX() {
+        return x;
+    }
+    public int getY() {
+        return y;
+    }
 
-                break;
-            }
-            case WALL : {
-
-                break;
-            }
-            default : {
-                System.out.println("Error in MapTile Drawing"); 
-                break; 
-            }
-        }
+    public static void drawTile(Graphics g, int x, int y, Color colour) {
+        g.setColor(colour);
+        g.fillRect (borderThickness + x * tileSize,
+                    borderThickness + y * tileSize,
+                    tileSize, 
+                    tileSize
+                   );
     }
 }

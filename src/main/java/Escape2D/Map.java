@@ -30,7 +30,7 @@ public class Map {
         // fills the rest of the tiles in based off proximity to the path
 
         int n = random.nextInt(5) + 5; // the number of points on the path for this map, max 10, min 5. 
-        ArrayList<Point> keyPoints = new ArrayList();
+        ArrayList<Point> keyPoints = new ArrayList<>();
         for (int pointID = 0; pointID < n; pointID ++) {
             Point pt = new Point(random.nextInt((int)(tileGrid[0].length * 0.70)) + 3, random.nextInt((int)(tileGrid.length * 0.70)) + 3); // avoids edges
             
@@ -95,14 +95,14 @@ public class Map {
                             tileGrid[y][x] = new FastTile(this, x, y);
                         } else if (roll < 0.05 * (2.0 / 2.0)) {  // Chance to be a Ranged
                             tileGrid[y][x] = new RangedTile(this, x, y);
-                        } else if (roll < (0.05) + (0.05 * (1.0 / 2.0))) { // Chance to be an item 
+                        } else if (roll < (0.05) + (0.010 * (1.0 / 2.0))) { // Chance to be an item 
                             tileGrid[y][x] = new FoodTile(this, x, y);
-                        } else if (roll < (0.05) + (0.05 * (2.0 / 2.0))) { // Chance to be an item 
+                        } else if (roll < (0.05) + (0.010 * (2.0 / 2.0))) { // Chance to be an item 
                             tileGrid[y][x] = new SwordTile(this, x, y);
                         } else if (roll < 0.30) { // Chance to be a wall
                             tileGrid[y][x] = new WallTile(this, x, y);
                         } else {
-                            System.err.println("Failed Tile Generation");
+                            tileGrid[y][x] = new EmptyTile(this, x, y);
                         }  
                     }
                     else { // have walls bounding path 

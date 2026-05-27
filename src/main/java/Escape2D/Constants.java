@@ -11,11 +11,8 @@ public class Constants {
 
     // ENEMY Constants
     public class EnemyConstants {
-        public final static int fastHealth = 1,
-                                fastDamage = 1;
-
-        public final static int rangeHealth = 1,
-                                rangeDamage = 1;
+        public final static int fastDamage = 1;
+        public final static int rangeDamage = 1;
 
         public final static int fastMove = 1;
         public final static int rangeMove = 1;
@@ -28,7 +25,7 @@ public class Constants {
                                 borderThickness = 15, // goes around window, and around game screen
                                 tileSize = 30, // tiles are squares of this size side length (in pixels)
                                 windowWidth = 900, // 30 tiles wide
-                                windowHeight = 450, // 20 tiles high (total tiles = 600) TODO: 600 may be too many
+                                windowHeight = 540, // 18 tiles high (total tiles = 540) 
                                 totalHeight = windowHeight + borderThickness * 2 + bottomScreenBound,
                                 totalWidth = windowWidth + borderThickness * 2;
     }

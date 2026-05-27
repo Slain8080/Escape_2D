@@ -7,7 +7,6 @@ public class RangedTile extends EnemyTile
 {
     public RangedTile(Map map, int x, int y) {
         super(map, x, y);
-        this.hitPoints = rangeHealth;
         this.damage = rangeDamage;
         this.moveSpeed = rangeMove;
     }
@@ -23,8 +22,7 @@ public class RangedTile extends EnemyTile
     }
 
     @Override
-    public void takeTurn()
-    {
+    public void takeTurn() {
         // char d=super.direction(this);
         // switch(d)
         // {
@@ -44,7 +42,26 @@ public class RangedTile extends EnemyTile
         // Player p=world.getPlayer();
         // if(p.getDistance(this)<=2)
         // {
-        //     p.damage(this.damage);
+        //     p.damage(this.damage/*_67*/);
         // }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//67 Courtesy of Lucas Thomas

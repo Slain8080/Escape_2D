@@ -4,26 +4,25 @@ import java.io.*;
 import java.util.*;
 public class Save
 {
-    private static String saveFile="saveFile";
+    private static String saveFile = "Esc2DSaveFile.txt";
     public Save(App world)
     {
         try
         {
-            PrintWriter save=new PrintWriter("saveFile.txt");
+            PrintWriter save = new PrintWriter(saveFile);
             save.println(world.getSeed());
             save.close();
         }
-        catch(Exception e)
-        {
-
-        }
+        catch(Exception e) { }
     }
+
+
     public static void actionSave(int c)
     {
         try {
-            FileReader file=new FileReader("saveFile.txt");
+            FileReader file=new FileReader(saveFile);
             Scanner sc=new Scanner(file);
-            PrintWriter save=new PrintWriter("saveFile.txt");
+            PrintWriter save=new PrintWriter(saveFile);
             while(sc.hasNext())
             {
                 save.println(sc.nextLine());
@@ -39,7 +38,7 @@ public class Save
     {
         try 
         {
-            FileReader file=new FileReader("saveFile.txt");
+            FileReader file=new FileReader(saveFile);
             Scanner sc=new Scanner(file);
             long s=sc.nextLong();
             world.setSeed(s);

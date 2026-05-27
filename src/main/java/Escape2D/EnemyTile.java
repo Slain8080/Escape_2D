@@ -1,7 +1,5 @@
 package Escape2D;
 
-import java.awt.Graphics;
-
 public abstract class EnemyTile extends MapTile {
 
     protected int hitPoints;
@@ -16,41 +14,53 @@ public abstract class EnemyTile extends MapTile {
 
     }
 
-    @Override
-    public void draw(Graphics g) {
-
-    }
-    
     public void move() {
-
+        switch (direction()) {
+            case 'U' : {
+                world.tileGrid[y][x] = new EmptyTile(world, x, y);
+                world.tileGrid[y --][x] = this;
+                break;
+            } case 'D' : {
+                world.tileGrid[y][x] = new EmptyTile(world, x, y);
+                world.tileGrid[y ++][x] = this;
+                break;
+            } case 'L' : {
+                world.tileGrid[y][x] = new EmptyTile(world, x, y);
+                world.tileGrid[y][x --] = this;
+                break;
+            } case 'R' : {
+                world.tileGrid[y][x] = new EmptyTile(world, x, y);
+                world.tileGrid[y][x ++] = this;
+                break;
+            }
+        }
     }
     
-    
-    public char direction(EnemyTile enemy)
-    {
+    public char direction() {
         Player player = world.app.getPlayer();
         char dir ='a';
-        double dist = player.getDistance(this);
-        double up = player.getDistance(x,y-1);
-        double down = player.getDistance(x,y+1);
-        double left = player.getDistance(x-1,y);
-        double right = player.getDistance(x+1,y);
 
-        if(dist - up > dist-down && dist-up>dist-left && dist - up > dist-right)
-        {
-            dir='U';
-        }
-        if(dist-down>dist-up && dist-down>dist-left && dist-down>dist-right)
-        {
-            dir='D';
-        }
-        if(dist-left>dist-down && dist-left>dist-up && dist-left>dist-right)
-        {
-            dir='L';
-        }
-        if(dist-right>dist-down && dist-right>dist-left && dist-right>dist-up)
-        {
-            dir='R';
+        int dy = this.y - player.yPos;
+        int dx = this.x - player.xPos;
+
+        // X X P
+        // X E X
+        // X X X
+        // dy = 1 : Move Up 
+        // dx = -1 : Move Right
+
+        if (dy >= dx) {
+            if(dy > 0) {
+                dir='U';
+            } else if(dy < 0) {
+                dir='D';
+            }
+        } else if (dx > dy) {
+            if(dx > 0) {
+                dir='L';
+            } if(dx < 0) {
+                dir='R';
+            }
         }
         return dir;
     }

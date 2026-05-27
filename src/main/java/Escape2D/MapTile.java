@@ -27,8 +27,6 @@ public class MapTile {
         return y;
     }
 
-    
-
     public void drawTile(Graphics g, int x, int y, Color colour) {
         g.setColor(colour);
         g.fillRect (borderThickness + x * tileSize,

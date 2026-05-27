@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
-import javax.swing.JPanel; // TODO: This
+import javax.swing.JPanel; 
 
 import static Escape2D.Constants.DrawingConstants.*;
 
@@ -17,18 +17,15 @@ public class App extends JPanel implements ActionListener, KeyListener {
     private long seed;
     private Player player;
     private Map map;
-    // (0, 0) (1, 0) (2, 0) (3, 0) ... (30, 0)
-    // (0, 1) (1, 1) (2, 1) (3, 1) ... (30, 1)
-    // (0, 2) (1, 2) (2, 2) (3, 2) ... (30, 2)
-    // (0, 3) (1, 3) (2, 3) (3, 3) ... (30, 3)
-    // ...
-    // (0, 20) (1, 20) (2, 20) (3, 20) ... (30, 20)
 
     private final ArrayList<EnemyTile> enemies; // list of enemies that will have enemies added and removed often
     private final ArrayList<EnemyTile> enemiesToAdd; // list of enemies to add (for avoiding issues by editing main list in several files at once) 
     private final ArrayList<EnemyTile> enemiesToDelete; // list of enemies to remove (also for avoiding such issues) 
 
     public App() { 
+
+        // TODO check saves first 
+
         enemies = new ArrayList<>(); // init enemy list 
         enemiesToAdd = new ArrayList<>(); // init enemy list 
         enemiesToDelete = new ArrayList<>(); // init enemy list 

@@ -7,7 +7,12 @@ import Escape2D.Constants.DrawingConstants;
 
 public class Map {
 
-    //TODO Work on this 
+    // (0, 0) (1, 0) (2, 0) (3, 0) ... (30, 0)
+    // (0, 1) (1, 1) (2, 1) (3, 1) ... (30, 1)
+    // (0, 2) (1, 2) (2, 2) (3, 2) ... (30, 2)
+    // (0, 3) (1, 3) (2, 3) (3, 3) ... (30, 3)
+    // ...
+    // (0, 20) (1, 20) (2, 20) (3, 20) ... (30, 20)
 
     App app; 
     Random random;
@@ -78,34 +83,31 @@ public class Map {
                     double dist = distFromLine(oldPoint, newPoint, point); // – according to how far it is from the path
 
                     if (x == 0 || x == tileGrid[y].length - 1 || y == 0 || y == tileGrid.length - 1) {
-                        // guarantee walls around the map
+                        tileGrid[y][x] = new WallTile(this, x, y); // guarantee walls around the map
                     }
                     else if (x == keyPoints.get(keyPoints.size() - 1).x && y == keyPoints.get(keyPoints.size() - 1).y) {
-                        
+                        tileGrid[y][x] = new EndTile(this, x, y);
                     } else if (dist < 2) {
-                         // guarantee a reasonably clear path through
+                        tileGrid[y][x] = new EmptyTile(this, x, y); // guarantee a reasonably clear path through
                     } else if (dist < 12) {
                         double roll = random.nextDouble();
                         if (roll < 0.05 * (1.0 / 2.0)) { // chance to be a Fast
-                            
-                        }
-                        else if (roll < 0.05 * (2.0 / 2.0)) {  // Chance to be a Ranged
-                            
-                        }
-                        else if (roll < 0.10) { // Chance to be an item 
-                            
+                            tileGrid[y][x] = new FastTile(this, x, y);
+                        } else if (roll < 0.05 * (2.0 / 2.0)) {  // Chance to be a Ranged
+                            tileGrid[y][x] = new RangedTile(this, x, y);
+                        } else if (roll < (0.05) + (0.05 * (1.0 / 2.0))) { // Chance to be an item 
+                            tileGrid[y][x] = new FoodTile(this, x, y);
+                        } else if (roll < (0.05) + (0.05 * (2.0 / 2.0))) { // Chance to be an item 
+                            tileGrid[y][x] = new SwordTile(this, x, y);
                         } else if (roll < 0.30) { // Chance to be a wall
-                            
+                            tileGrid[y][x] = new WallTile(this, x, y);
                         } else {
-
-                        }
-                            
+                            System.err.println("Failed Tile Generation");
+                        }  
                     }
                     else { // have walls bounding path 
-                        
+                        tileGrid[y][x] = new WallTile(this, x, y);
                     }
-
-                    tileGrid[y][x] = new MapTile(this, x, y); // TODO Fix this
                 }
             }
         } 

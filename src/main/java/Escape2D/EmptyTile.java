@@ -1,6 +1,5 @@
 package Escape2D;
 
-import java.awt.Graphics;
 import java.awt.*;
 
 public class EmptyTile extends MapTile {

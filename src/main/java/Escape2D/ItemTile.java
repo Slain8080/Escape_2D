@@ -1,16 +1,20 @@
 package Escape2D;
 
-public abstract class ItemTile { // TODO make items/enemies check if they can reach the end tile with the recursive maze solve from class
+import java.awt.*;
 
-    Player owner;
+public abstract class ItemTile extends MapTile { // TODO make items/enemies check if they can reach the end tile with the recursive maze solve from class
 
-    public ItemTile(Player owner) {
-        this.owner = owner;
+    public ItemTile(Map map, int x, int y) {
+        super(map, x, y);
     }
 
     public void use() {
-        owner.removeItem(this);
+        world.app.getPlayer().removeItem(this);
     }
 
+    @Override
+    public void draw(Graphics g) {
+        drawTile(g, x, y, Color.GREEN);
+    }
     
 }

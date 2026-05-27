@@ -23,17 +23,6 @@ public class Constants {
 
     // DRAWING CONSTANTS
     public class DrawingConstants {
-        public enum TileType {
-            PLAYER,
-            EMPTY,
-            ITEM,
-            WALL,
-            FAST,
-            RANGED,
-            START,
-            END,
-            PATH
-        } // use TileType.values()[i] to get i'th item, use TileType.ordinal() to get i
 
         public final static int bottomScreenBound = 250, // space for UI under the game screen
                                 borderThickness = 15, // goes around window, and around game screen

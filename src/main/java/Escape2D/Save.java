@@ -1,6 +1,5 @@
 package Escape2D;
 
-import Escape2D.*;
 import java.io.*;
 import java.util.*;
 public class Save

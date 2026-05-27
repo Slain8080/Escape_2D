@@ -4,9 +4,10 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import Escape2D.Constants.DrawingConstants;
-import Escape2D.Constants.DrawingConstants.TileType;
 
 public class Map {
+
+    //TODO Work on this 
 
     App app; 
     Random random;
@@ -74,33 +75,34 @@ public class Map {
             for (int y = startY; y < endY; y++) { // for each set of rows from keyPoint to keyPoint – 
                 for (int x = 0; x < tileGrid[y].length; x++) { // – fill each tile –
                     Point point = new Point(x, y);
-                    TileType type;
                     double dist = distFromLine(oldPoint, newPoint, point); // – according to how far it is from the path
 
                     if (x == 0 || x == tileGrid[y].length - 1 || y == 0 || y == tileGrid.length - 1) {
-                        type = TileType.WALL; // make sure there are walls around the map
+                        // guarantee walls around the map
                     }
                     else if (x == keyPoints.get(keyPoints.size() - 1).x && y == keyPoints.get(keyPoints.size() - 1).y) {
-                        type = TileType.END;
+                        
                     } else if (dist < 2) {
-                        type = TileType.EMPTY; // guarantee a reasonably clear path through
+                         // guarantee a reasonably clear path through
                     } else if (dist < 12) {
                         double roll = random.nextDouble();
                         if (roll < 0.05 * (1.0 / 2.0)) { // chance to be a Fast
-                            type = TileType.FAST;
+                            
                         }
                         else if (roll < 0.05 * (2.0 / 2.0)) {  // Chance to be a Ranged
-                            type = TileType.RANGED;
+                            
                         }
-                        else if (roll < 0.10) // Chance to be an item
-                            type = TileType.ITEM;
-                        else if (roll < 0.30) // Chance to be a wall
-                            type = TileType.WALL;
-                        else 
-                            type = TileType.EMPTY;
+                        else if (roll < 0.10) { // Chance to be an item 
+                            
+                        } else if (roll < 0.30) { // Chance to be a wall
+                            
+                        } else {
+
+                        }
+                            
                     }
                     else { // have walls bounding path 
-                        type = TileType.WALL; 
+                        
                     }
 
                     tileGrid[y][x] = new MapTile(this, x, y); // TODO Fix this

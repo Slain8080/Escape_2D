@@ -1,8 +1,8 @@
 package Escape2D;
 
-public class Sword extends Item
+public class Sword extends ItemTile
 {
-    public Sword(Entity owner)
+    public Sword(Player owner)
     {
         super(owner);
         owner.damage +=1;

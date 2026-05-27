@@ -1,8 +1,8 @@
 package Escape2D;
 
-public class Food extends Item
+public class FoodTile extends ItemTile
 {
-    public Food(Entity owner)
+    public FoodTile(Player owner)
     {
         super(owner);
     }

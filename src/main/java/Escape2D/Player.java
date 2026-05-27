@@ -6,7 +6,7 @@ import Escape2D.Constants.PlayerConstants;
 
 public class Player {
 
-    protected App world;
+    protected App app;
 
     protected int hitPoints;
     protected int damage;
@@ -14,30 +14,31 @@ public class Player {
 
     protected int xPos, yPos; // tile location
 
-    protected ArrayList<Item> items;
+    protected ArrayList<ItemTile> items;
 
-    public Player(App world, int x, int y) {
-        super(world, x, y);
+    public Player(App app, int x, int y) {
+
+        this.app = app;
+        this.xPos = x;
+        this.yPos = y;
+
         this.hitPoints = PlayerConstants.baseHealth;
         this.damage = PlayerConstants.baseDamage;
         this.moveSpeed = PlayerConstants.baseSpeed;
     }
-    public void removeItem(Item item) {
+    public void removeItem(ItemTile item) {
         items.remove(item);
     }
-    public void damage(int dmg) {
-        this.hitPoints -= dmg;
-    }
+
     public void takeTurn() 
     {
         
     }
 
-
-    @Override
     public void move(int x,int y) {
         
     }
+
     public void draw() {
 
     }
@@ -58,11 +59,10 @@ public class Player {
         return Math.sqrt((dx * dx) + (dy * dy));
     }
 
-    @Override
     public void damage(int dmg) {
-        super.damage(dmg);
+        this.hitPoints -= dmg;
         if(hitPoints <= 0) {
-            world.resetGame();
+            app.resetGame();
         }    
     }
 }

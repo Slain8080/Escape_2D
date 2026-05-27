@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Graphics;
 
 import static Escape2D.Constants.DrawingConstants.*;
-import Escape2D.Constants.DrawingConstants.TileType;
 
 public class MapTile { 
     

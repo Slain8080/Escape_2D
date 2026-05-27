@@ -1,21 +1,19 @@
 package Escape2D;
 
+import static Escape2D.Constants.DrawingConstants.*;
+
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 
-import javax.swing.BorderFactory;
-import javax.swing.JFrame;
-import javax.swing.JPanel; 
-
-import static Escape2D.Constants.DrawingConstants.*;
+import javax.swing.*;
 
 public class App extends JPanel implements ActionListener, KeyListener {
 
     private final JFrame frame;
 
     private long seed;
-    private Player player;
+    private PlayerTile player;
     private Map map;
 
     private final ArrayList<EnemyTile> enemies; // list of enemies that will have enemies added and removed often
@@ -27,14 +25,14 @@ public class App extends JPanel implements ActionListener, KeyListener {
         // TODO check saves first 
 
         enemies = new ArrayList<>(); // init enemy list 
-        enemiesToAdd = new ArrayList<>(); // init enemy list 
-        enemiesToDelete = new ArrayList<>(); // init enemy list 
+        enemiesToAdd = new ArrayList<>(); 
+        enemiesToDelete = new ArrayList<>(); 
 
         // https://stackoverflow.com/questions/12458383/java-random-numbers-using-a-seed 
         seed = System.nanoTime(); // gets a very random number for initializing the seed uniquely every time
         map = new Map(this, seed); // needs to be after enemies so it can spawn them, and before player so it can spawn (needs starting tile)
 
-        player = new Player(this, map.startTile.x, map.startTile.y); // init player on start tile of the map
+        player = new PlayerTile(map, map.startTile.x, map.startTile.y); // init player on start tile of the map
 
         setBorder(BorderFactory.createLineBorder(Color.CYAN)); // https://docs.oracle.com/javase/tutorial/uiswing/painting/step2.html
 
@@ -59,15 +57,15 @@ public class App extends JPanel implements ActionListener, KeyListener {
 
         seed = System.currentTimeMillis(); 
         map = new Map(this, seed);
-        player.xPos = map.startTile.x;
-        player.yPos = map.startTile.y;
+        player.x = map.startTile.x;
+        player.y = map.startTile.y;
 
         // TODO Write new seed to save, and all items on char from last level
     }
 
     public void resetGame() { // for when you die, deletes the player too not just the map
         resetLevel();
-        player = new Player(this, map.startTile.x, map.startTile.y);
+        player = new PlayerTile(map, map.startTile.x, map.startTile.y);
     }
 
     @Override
@@ -77,7 +75,7 @@ public class App extends JPanel implements ActionListener, KeyListener {
 
         player.takeTurn(); // moving, using items
 
-        if (player.xPos == map.endTile.x && player.yPos == map.endTile.y) {
+        if (player.x == map.endTile.x && player.y == map.endTile.y) {
             resetLevel();
         }
 
@@ -85,54 +83,56 @@ public class App extends JPanel implements ActionListener, KeyListener {
             enemy.takeTurn();
         }
     }
-    public long getSeed()
-    {
+
+    public long getSeed() {
         return seed;
     }
-    public void setSeed(long s)
-    {
+
+    public void setSeed(long s) {
         this.seed=s;
     }
-    public void keyPressed(KeyEvent e)
-    {
-        Player p=getPlayer();
+    
+
+    public void keyPressed(KeyEvent e) {
         int c=e.getKeyCode();
-        if(c==KeyEvent.VK_A)
-        {
-            p.move(-1,0);
-            Save.actionSave(c);
-        }else if(c==KeyEvent.VK_D)
-        {
-            p.move(1,0);
-            Save.actionSave(c);
-        }else if(c==KeyEvent.VK_W)
-        {
-            p.move(0,-1);
-            Save.actionSave(c);
-        }else if(c==KeyEvent.VK_S)
-        {
-            p.move(0,1);
-            Save.actionSave(c);
-        }else if(c==KeyEvent.VK_J)
-        {
-            p.items.get(0).use();
-            Save.actionSave(c);
-        }else if(c==KeyEvent.VK_K)
-        {
-            p.items.get(1).use();
-            Save.actionSave(c);
-        }else if(c==KeyEvent.VK_L)
-        {
-            p.items.get(2).use();
-            Save.actionSave(c);
+        switch (c) {
+            case KeyEvent.VK_A : {
+                player.move(-1,0);
+                Save.actionSave(c);
+                break;
+            } case KeyEvent.VK_D : {
+                player.move(1,0);
+                Save.actionSave(c);
+                break;
+            } case KeyEvent.VK_W : {
+                player.move(0,-1);
+                Save.actionSave(c);
+                break;
+            } case KeyEvent.VK_S : {
+                player.move(0,1);
+                Save.actionSave(c);
+                break;
+            } case KeyEvent.VK_J : {
+                player.items.get(0).use();
+                Save.actionSave(c);
+                break;
+            } case KeyEvent.VK_K : {
+                player.items.get(1).use();
+                Save.actionSave(c);
+                break;
+            } case KeyEvent.VK_L : {
+                player.items.get(2).use();
+                Save.actionSave(c);
+                break;
+            }
         }
     }
-    public void keyReleased(KeyEvent e)
-    {
+
+    public void keyReleased(KeyEvent e) {
 
     }
-    public void keyTyped(KeyEvent e)
-    {
+
+    public void keyTyped(KeyEvent e) {
 
     }
 
@@ -154,7 +154,7 @@ public class App extends JPanel implements ActionListener, KeyListener {
         }
     }
 
-    public Player getPlayer()
+    public PlayerTile getPlayer()
     {
         return player;
     }

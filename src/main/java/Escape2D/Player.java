@@ -16,8 +16,8 @@ public class Player {
 
     protected ArrayList<Item> items;
 
-    public Player(App app) {
-        this.world=app;
+    public Player(App world, int x, int y) {
+        super(world, x, y);
         this.hitPoints = PlayerConstants.baseHealth;
         this.damage = PlayerConstants.baseDamage;
         this.moveSpeed = PlayerConstants.baseSpeed;
@@ -32,8 +32,11 @@ public class Player {
     {
         
     }
-    public void move(int x,int y){
 
+
+    @Override
+    public void move(int x,int y) {
+        
     }
     public void draw() {
 
@@ -41,10 +44,25 @@ public class Player {
     
     public double getDistance(EnemyTile enemy)
     {
-        return Math.sqrt(Math.pow((enemy.getX()-this.xPos),2)+Math.pow((enemy.getY()-this.yPos),2));
+        int dx = enemy.getX()-this.xPos;
+        int dy = enemy.getY()-this.yPos;
+
+        return Math.sqrt((dx * dx) + (dy * dy));
     }
+
     public double getDistance(int x,int y)
     {
-        return Math.sqrt(Math.pow((x-this.xPos),2)+Math.pow((y-this.yPos),2));
+        int dx = x-this.xPos;
+        int dy = y-this.yPos;
+
+        return Math.sqrt((dx * dx) + (dy * dy));
+    }
+
+    @Override
+    public void damage(int dmg) {
+        super.damage(dmg);
+        if(hitPoints <= 0) {
+            world.resetGame();
+        }    
     }
 }

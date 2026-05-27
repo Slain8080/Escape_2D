@@ -6,7 +6,7 @@ import java.awt.Graphics;
 import static Escape2D.Constants.DrawingConstants.*;
 import Escape2D.Constants.DrawingConstants.TileType;
 
-public class MapTile {
+public class MapTile { 
     
     protected Map world;
     protected int x, y;
@@ -28,7 +28,9 @@ public class MapTile {
         return y;
     }
 
-    public static void drawTile(Graphics g, int x, int y, Color colour) {
+    
+
+    public void drawTile(Graphics g, int x, int y, Color colour) {
         g.setColor(colour);
         g.fillRect (borderThickness + x * tileSize,
                     borderThickness + y * tileSize,

@@ -24,19 +24,24 @@ public class Constants {
     // DRAWING CONSTANTS
     public class DrawingConstants {
         public enum TileType {
+            PLAYER,
             EMPTY,
-            ENEMY,
             ITEM,
-            WALL
+            WALL,
+            FAST,
+            RANGED,
+            START,
+            END,
+            PATH
         } // use TileType.values()[i] to get i'th item, use TileType.ordinal() to get i
 
-        public final static int hozScreenBound = 50, // gap between window bprder and screen border on sides
-                                topScreenBound = 50, // gap between window bprder and screen border on top
-                                bottomScreenBound = 250, // space for UI under the game screen
+        public final static int bottomScreenBound = 250, // space for UI under the game screen
                                 borderThickness = 15, // goes around window, and around game screen
                                 tileSize = 30, // tiles are squares of this size side length (in pixels)
                                 windowWidth = 900, // 30 tiles wide
-                                windowHeight = 600; // 20 tiles high (total tiles = 600) TODO: 600 may be too many
+                                windowHeight = 450, // 20 tiles high (total tiles = 600) TODO: 600 may be too many
+                                totalHeight = windowHeight + borderThickness * 2 + bottomScreenBound,
+                                totalWidth = windowWidth + borderThickness * 2;
     }
 
 

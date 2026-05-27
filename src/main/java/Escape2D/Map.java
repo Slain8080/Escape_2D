@@ -11,81 +11,102 @@ public class Map {
     App app; 
     Random random;
     MapTile[][] tileGrid;
+    Point startTile, endTile;
 
     public Map(App app, long seed) {
         this.app = app;
         random = new Random(seed);
-        tileGrid = new MapTile[DrawingConstants.windowWidth / DrawingConstants.tileSize][DrawingConstants.windowHeight / DrawingConstants.tileSize];
+        tileGrid = new MapTile[DrawingConstants.windowHeight / DrawingConstants.tileSize][DrawingConstants.windowWidth / DrawingConstants.tileSize];
+        // y rows of x length
 
-        // FILLING MAP TILES
-
-        // 1.
         // Generates N points, draws a path from a designated starting point to the closest,
         // then the next, next etc until it gets to the last, and then it
         // fills the rest of the tiles in based off proximity to the path
 
-        int n = random.nextInt(10); // maximum 10 points to make the path
-        ArrayList<int[]> keyPoints = new ArrayList();
+        int n = random.nextInt(5) + 5; // the number of points on the path for this map, max 10, min 5. 
+        ArrayList<Point> keyPoints = new ArrayList();
         for (int pointID = 0; pointID < n; pointID ++) {
-            int x = random.nextInt(30 - 6) + 3; // not on the edge
-            int y = random.nextInt(20 - 6) + 3; // not on the edge
-            int d = (int)Math.sqrt(x * x + y * y);
+            Point pt = new Point(random.nextInt((int)(tileGrid[0].length * 0.70)) + 3, random.nextInt((int)(tileGrid.length * 0.70)) + 3); // avoids edges
             
-            for (int[] p : keyPoints) {
-                if (!(p[0] == x && p[1] == y)) { // as long as its not a duplicate, add it
-                    int[] point = {x, y, d};
-                    keyPoints.set(pointID, point);
-                }
-            } // need this for later line math so dont get div by zero. 
-        }
+            boolean add = true;
+            if (!keyPoints.isEmpty()) {
+                for (Point p : keyPoints) { // never runs when there is nothing in it
+                    if (pt.equals(p)) { // as long as its not a duplicate, add it
+                        add = false;
+                        break;
+                    }
+                } // need this for later line math so dont get div by zero. 
+            }
+            if (add) {
+                keyPoints.add(pt);
+            }
+        } 
 
-        // Sort by distance
+        n = keyPoints.size(); // avoid issues arising from removal of duplicate points
+
+        // bubble sort by Y, from top to bottom (no turns in the path, but works)
         for (int i = 0; i < n; i ++) {
             for (int j = 1; j < n - i; j++) {
-                if (keyPoints.get(j - 1)[2] > keyPoints.get(j)[2]) {
-                    int[] temp = keyPoints.get(j);
+                if (keyPoints.get(j - 1).y > keyPoints.get(j).y) {
+                    Point temp = keyPoints.get(j);
                     keyPoints.set(j, keyPoints.get(j - 1));
                     keyPoints.set(j - 1, temp);
                 }
             }
-        } // selection sort
+        } 
+
+        startTile = keyPoints.get(0);
+        endTile = keyPoints.get(n - 1);
 
         // Setting Array of MapTile types
         for (int i = 1; i < keyPoints.size(); i++) { 
-            int oldX = keyPoints.get(i - 1)[0], oldY = keyPoints.get(i - 1)[1];
-            int newX = keyPoints.get(i)[0], newY = keyPoints.get(i)[1];
+            Point oldPoint = keyPoints.get(i - 1);
+            Point newPoint = keyPoints.get(i);
 
-            for (int y = oldY; y < newY; y++) { // for each set of rows from keyPoint to keyPoint –
+            int startY = oldPoint.y, endY = newPoint.y; // make sure it hits all the tiles
+
+            if (i == 1) {
+                startY = 0;
+            } else if (i == keyPoints.size() - 1) {
+                endY = tileGrid.length;
+            }
+
+            for (int y = startY; y < endY; y++) { // for each set of rows from keyPoint to keyPoint – 
                 for (int x = 0; x < tileGrid[y].length; x++) { // – fill each tile –
-                    
+                    Point point = new Point(x, y);
                     TileType type;
-                    double dist = distFromLine(oldX, oldY, newX, newY, x, y); // – according to how far it is from the path
+                    double dist = distFromLine(oldPoint, newPoint, point); // – according to how far it is from the path
 
-                    if (x == 1 || x == 30 || y == 1 || y == 20) {
+                    if (x == 0 || x == tileGrid[y].length - 1 || y == 0 || y == tileGrid.length - 1) {
                         type = TileType.WALL; // make sure there are walls around the map
                     }
-                    else if (dist < 7) {
+                    else if (x == keyPoints.get(keyPoints.size() - 1).x && y == keyPoints.get(keyPoints.size() - 1).y) {
+                        type = TileType.END;
+                    } else if (dist < 2) {
                         type = TileType.EMPTY; // guarantee a reasonably clear path through
                     } else if (dist < 12) {
-
-                        if (random.nextDouble() < 0.05) // Chance to be an enemy
-                            type = TileType.ENEMY;
-                        else if (random.nextDouble() < 0.05) // Chance to be an item
+                        double roll = random.nextDouble();
+                        if (roll < 0.05 * (1.0 / 2.0)) { // chance to be a Fast
+                            type = TileType.FAST;
+                        }
+                        else if (roll < 0.05 * (2.0 / 2.0)) {  // Chance to be a Ranged
+                            type = TileType.RANGED;
+                        }
+                        else if (roll < 0.10) // Chance to be an item
                             type = TileType.ITEM;
-                        else if (random.nextDouble() < 0.05) // Chance to be a wall
+                        else if (roll < 0.30) // Chance to be a wall
                             type = TileType.WALL;
                         else 
                             type = TileType.EMPTY;
                     }
                     else { // have walls bounding path 
                         type = TileType.WALL; 
-                        // TODO: Make path care about closeness to array edge
                     }
 
                     tileGrid[y][x] = new MapTile(this, x, y); // TODO Fix this
                 }
             }
-        } // please please work
+        } 
     }
 
     /*Finds how far point C is from Line AB using geometry*/
@@ -103,19 +124,13 @@ public class Map {
         double numerator /* 2xArea */ = Math.abs(ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
         double denominator /* Base Length */ = Math.sqrt(((bx - ax) * (bx - ax) + (by - ay) * (by - ay)));
 
-        return numerator / denominator; // 1 line solution seems pretty good
+        return numerator / denominator; 
+    } 
+    public static double distFromLine(Point a, Point b, Point c) {
+        double numerator = Math.abs(a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+        double denominator = Math.sqrt(((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)));
+
+        return numerator / denominator;
     }
-
-    // Prev Method: if(AC + CB == AB) return true;
-    // https://stackoverflow.com/questions/17692922/check-whether-a-point-x-y-is-on-the-line-between-two-other-points 
-    // double AB = Math.sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay));
-    // double AC = Math.sqrt((cx - ax) * (cx - ax) + (cy - ay) * (cy - ay));
-    // double CB = Math.sqrt((bx - cx) * (bx - cx) + (by - cy) * (by - cy));
-
-    // double error = Math.abs((AC + CB) - AB);
-    // if(error < 2)
-    //     return true;
-    // return false;
-    // surely there is a better way to do this
-
 }
+

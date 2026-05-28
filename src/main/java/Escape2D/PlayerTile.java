@@ -31,8 +31,26 @@ public class PlayerTile extends MapTile {
         
     }
 
-    public void move(int x,int y) {
-        
+    public void move(char dir) { // takes argument as player must provide control
+        switch (dir) {
+            case 'U' : {
+                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
+                    world.tileGrid[--y][x] = this;
+                    break;
+                } case 'D' : {
+                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
+                    world.tileGrid[++y][x] = this;
+                    break;
+                } case 'L' : {
+                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
+                    world.tileGrid[y][--x] = this;
+                    break;
+                } case 'R' : {
+                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
+                    world.tileGrid[y][++x] = this;
+                    break;
+                } 
+        }
     }
 
     @Override

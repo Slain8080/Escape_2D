@@ -32,15 +32,29 @@ public class App extends JPanel implements ActionListener, KeyListener {
         seed = System.nanoTime(); // gets a very random number for initializing the seed uniquely every time
         map = new Map(this, seed); // needs to be after enemies so it can spawn them, and before player so it can spawn (needs starting tile)
 
-        player = new PlayerTile(map, map.startTile.x, map.startTile.y); // init player on start tile of the map
+        player = new PlayerTile(map, map.startTile.x, map.startTile.y); // init player 
+        map.tileGrid[map.startTile.y][map.startTile.x] = player; // place player on start tile of the map
 
         setBorder(BorderFactory.createLineBorder(Color.CYAN)); // https://docs.oracle.com/javase/tutorial/uiswing/painting/step2.html
+        setBackground(Color.BLUE);
+        setLayout(null);
+
+        JTextArea guide = new JTextArea(instructions);
+        guide.setSize(totalWidth - 4 * borderThickness, instructionsBoxHeight);
+        guide.setLineWrap(true);
+        guide.setEditable(false);
+        guide.setBackground(Color.BLACK);
+        guide.setBounds(
+            2 * borderThickness, 
+            totalHeight - instructionsBoxHeight - 2 * borderThickness, 
+            totalWidth - 4 * borderThickness, 
+            instructionsBoxHeight - 2 * borderThickness);
+        add(guide); 
 
         frame = new JFrame("Escape2D");
         frame.setSize(totalWidth, totalHeight);
         frame.add(this);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setBackground(Color.BLUE);
         frame.setResizable(false);
         frame.setVisible(true);
     }
@@ -49,6 +63,56 @@ public class App extends JPanel implements ActionListener, KeyListener {
         new App();
     }
 
+
+    
+    @Override
+    public void actionPerformed(ActionEvent e) { // resolves one turn
+        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
+        repaint(); // refresh graphics before turn
+        
+        player.takeTurn(); // moving, using items
+
+        if (player.x == map.endTile.x && player.y == map.endTile.y) {
+            resetLevel();
+        }
+        
+        for(EnemyTile enemy : enemies) {
+            enemy.takeTurn();
+        }
+    }
+
+    @Override
+    public void paintComponent(Graphics g) { 
+        super.paintComponent(g);
+
+        // Draw Borders, UI, Etc
+        g.setColor(Color.CYAN);
+        g.drawRect(0, 0, totalWidth, totalHeight);
+        g.drawRect(1, 1, totalWidth - 2, totalHeight - 2);
+        g.drawRect(borderThickness, borderThickness, windowWidth, windowHeight);
+        g.drawRect(borderThickness - 1, borderThickness - 1, windowWidth + 2, windowHeight + 2);
+        
+        // g.setColor(Color.BLACK);
+        // g.fillRect(borderThickness * 2, borderThickness * 2 + windowHeight, totalWidth - 4 * borderThickness, bottomScreenBound - 4 * borderThickness);
+        
+
+
+        // Draw Map -- Includes Enemies, Player, Items, Tiles
+        for (MapTile[] tileRow : map.tileGrid) {
+            for (MapTile tile : tileRow) {
+                tile.draw(g); 
+            }
+        }
+    }
+
+    private void resolveEnemySpawnAndDeath() { // only called once at the start of each tick, so no adding things from several files at once
+        for (EnemyTile e : enemiesToDelete) {
+            enemies.remove(e);
+        }
+        for (EnemyTile e : enemiesToAdd) {
+            enemies.add(e);
+        }
+    }
 
     private void resetLevel() { // resets the level/map when you beat the previous one
         enemies.clear();
@@ -68,51 +132,26 @@ public class App extends JPanel implements ActionListener, KeyListener {
         player = new PlayerTile(map, map.startTile.x, map.startTile.y);
     }
 
-    @Override
-    public void actionPerformed(ActionEvent e) { // resolves one turn
-        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
-        repaint(); // refresh graphics before turn
-
-        player.takeTurn(); // moving, using items
-
-        if (player.x == map.endTile.x && player.y == map.endTile.y) {
-            resetLevel();
-        }
-
-        for(EnemyTile enemy : enemies) {
-            enemy.takeTurn();
-        }
-    }
-
-    public long getSeed() {
-        return seed;
-    }
-
-    public void setSeed(long s) {
-        this.seed=s;
-    }
-    
-
     public void keyPressed(KeyEvent e) {
         int c=e.getKeyCode();
         switch (c) {
             case KeyEvent.VK_A : {
-                player.move(-1,0);
+                player.move('L');
                 Save.actionSave(c);
                 break;
             } case KeyEvent.VK_D : {
-                player.move(1,0);
+                player.move('R');
                 Save.actionSave(c);
                 break;
             } case KeyEvent.VK_W : {
-                player.move(0,-1);
+                player.move('U');
                 Save.actionSave(c);
                 break;
             } case KeyEvent.VK_S : {
-                player.move(0,1);
+                player.move('D');
                 Save.actionSave(c);
                 break;
-            } case KeyEvent.VK_J : {
+            } case KeyEvent.VK_J : { // TODO make items JButtons
                 player.items.get(0).use();
                 Save.actionSave(c);
                 break;
@@ -136,42 +175,27 @@ public class App extends JPanel implements ActionListener, KeyListener {
 
     }
 
-    @Override
-    public void paintComponent(Graphics g) { 
-        super.paintComponent(g);
+    public long getSeed() {
+        return seed;
+    }
 
-        // Draw Borders, UI, Etc
-        g.setColor(Color.CYAN);
-        g.drawRect(0, 0, totalWidth, totalHeight);
-        g.drawRect(0, 0, 50, 50);
-
-
-        // Draw Map -- Includes Enemies, Player, Items, Tiles
-        for (MapTile[] tileRow : map.tileGrid) {
-            for (MapTile tile : tileRow) {
-                tile.draw(g); // some tiles seem to be null??
-            }
-        }
+    public void setSeed(long s) {
+        this.seed=s;
     }
 
     public PlayerTile getPlayer()
     {
         return player;
     }
+
     public void removeEnemy(EnemyTile enemy) { // schedule removing enemies for next tick
         enemiesToDelete.add(enemy);
     }
+
     public void addEnemy(EnemyTile enemy) { // schedule adding enemies for next tick
         enemiesToAdd.add(enemy);
     }
-    private void resolveEnemySpawnAndDeath() { // only called once at the start of each tick, so no adding things from several files at once
-        for (EnemyTile e : enemiesToDelete) {
-            enemies.remove(e);
-        }
-        for (EnemyTile e : enemiesToAdd) {
-            enemies.add(e);
-        }
-    }
+
     public Map getMap()
     {
         return map;

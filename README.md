@@ -1,6 +1,6 @@
 # ESCAPE 2D
-###### Thursday, May 28, 2026
-#### By Grey Carpendale and Finley Kitchen
+###### <sub>*Thursday, May 28, 2026*<sub/>
+#### *By Grey Carpendale and Finley Kitchen*
 
 
 ### Description

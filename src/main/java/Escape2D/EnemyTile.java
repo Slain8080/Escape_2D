@@ -1,19 +1,23 @@
-package Escape2D;
+package escape2d;
 
-public abstract class EnemyTile extends MapTile {
+public abstract class EnemyTile extends EntityTile {
 
-    protected int hitPoints;
-    protected int damage;
-    protected int moveSpeed;
     protected int range;
 
     public EnemyTile(Map map, int x, int y) {
         super(map, x, y);
+
+        world.app.addEnemy(this);
+    }
+
+    @Override
+    public void die() {
+        world.app.removeEnemy(this);
     }
 
     public void takeTurn() {
         if (world.app.getPlayer().getDistance(this) > range) {
-            move();
+            move(direction());
         } else {
             attack();
         }
@@ -21,30 +25,6 @@ public abstract class EnemyTile extends MapTile {
 
     public void attack() {
         world.app.getPlayer().damage(this.damage);
-    }
-
-    public void move() {
-        for (int i = 1; i <= moveSpeed; i++ ) {
-            switch (direction()) {
-                case 'U' : {
-                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                    world.tileGrid[--y][x] = this;
-                    break;
-                } case 'D' : {
-                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                    world.tileGrid[++y][x] = this;
-                    break;
-                } case 'L' : {
-                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                    world.tileGrid[y][--x] = this;
-                    break;
-                } case 'R' : {
-                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                    world.tileGrid[y][++x] = this;
-                    break;
-                } 
-            }
-        }
     }
     
     public char direction() {

@@ -1,6 +1,4 @@
-package Escape2D;
-
-import javax.swing.JTextArea;
+package escape2d;
 
 @SuppressWarnings("naming")
 public class Constants {
@@ -23,11 +21,12 @@ public class Constants {
     // DRAWING CONSTANTS
     public class DrawingConstants {
 
-        public final static String instructions = "Get to the Yellow Tile to Escape\n" +
-                                                  "Use WASD to Move\n" + 
-                                                  "Use JKL to use Items\n" +
-                                                  "Press Any Other Button to Skip Turn\n" + 
-                                                  "GLHF!\n";
+        public final static String instructions = "\t\tWELCOME TO ESCAPE2D!\n" + 
+                                                  "  -  Get to the Yellow Tile to Escape\n" +
+                                                  "  -  Turns are MOVING or USING AN ITEM\n" +
+                                                  "  -  Use WASD to MOVE\n" + 
+                                                  "  -  Use JKL to USE ITEMS \n" + 
+                                                  "  -  GLHF!\n";
 
         public final static int instructionsBoxHeight = 250, // space for UI under the game screen
                                 borderThickness = 15, // goes around window, and around game screen
@@ -35,7 +34,7 @@ public class Constants {
                                 windowWidth = 900, // 30 tiles wide
                                 windowHeight = 540, // 18 tiles high (total tiles = 540) 
                                 totalHeight = windowHeight + borderThickness * 5 + instructionsBoxHeight,
-                                totalWidth = windowWidth + borderThickness * 2;
+                                totalWidth = windowWidth + borderThickness * 3; 
     }
 
 

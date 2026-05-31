@@ -1,4 +1,4 @@
-package Escape2D;
+package escape2d;
 
 import java.io.*;
 import java.util.*;
@@ -46,6 +46,8 @@ public class Save
             {
                 
             }
+
+            sc.close();
         } catch (Exception e) {
             
         }

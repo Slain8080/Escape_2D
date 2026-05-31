@@ -1,4 +1,4 @@
-package Escape2D;
+package escape2d;
 
 public class EnemySpawner {
     

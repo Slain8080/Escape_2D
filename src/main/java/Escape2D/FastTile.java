@@ -1,7 +1,7 @@
-package Escape2D;
+package escape2d;
 
 import java.awt.*;
-import Escape2D.Constants.EnemyConstants;
+import escape2d.Constants.EnemyConstants;
 
 public class FastTile extends EnemyTile
 {

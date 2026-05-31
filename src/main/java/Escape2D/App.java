@@ -1,6 +1,8 @@
-package Escape2D;
+package escape2d;
 
-import static Escape2D.Constants.DrawingConstants.*;
+//https://en.wikipedia.org/wiki/Static_import#:~:text=Static%20import%20is%20a%20feature,the%20field%20has%20been%20defined, 
+//https://docs.oracle.com/javase/8/docs/technotes/guides/language/static-import.html
+import static escape2d.Constants.DrawingConstants.*; 
 
 import java.awt.*;
 import java.awt.event.*;
@@ -8,7 +10,7 @@ import java.util.ArrayList;
 
 import javax.swing.*;
 
-public class App extends JPanel implements ActionListener, KeyListener {
+public class App extends JPanel implements KeyListener {
 
     private final JFrame frame;
 
@@ -20,7 +22,7 @@ public class App extends JPanel implements ActionListener, KeyListener {
     private final ArrayList<EnemyTile> enemiesToAdd; // list of enemies to add (for avoiding issues by editing main list in several files at once) 
     private final ArrayList<EnemyTile> enemiesToDelete; // list of enemies to remove (also for avoiding such issues) 
 
-    public App() { 
+    public App() { // initialize everything, and set up JTextArea, JPanel (this) and JFrame 
 
         // TODO check saves first 
 
@@ -35,24 +37,34 @@ public class App extends JPanel implements ActionListener, KeyListener {
         player = new PlayerTile(map, map.startTile.x, map.startTile.y); // init player 
         map.tileGrid[map.startTile.y][map.startTile.x] = player; // place player on start tile of the map
 
+        resolveEnemySpawnAndDeath();
+
         setBorder(BorderFactory.createLineBorder(Color.CYAN)); // https://docs.oracle.com/javase/tutorial/uiswing/painting/step2.html
         setBackground(Color.BLUE);
         setLayout(null);
+        setFocusable(true);
 
+        addKeyListener(this);
+        
         JTextArea guide = new JTextArea(instructions);
-        guide.setSize(totalWidth - 4 * borderThickness, instructionsBoxHeight);
+        guide.setSize(windowWidth - borderThickness * 2, instructionsBoxHeight);
         guide.setLineWrap(true);
         guide.setEditable(false);
-        guide.setBackground(Color.BLACK);
+        guide.setBackground(Color.LIGHT_GRAY);
         guide.setBounds(
             2 * borderThickness, 
             totalHeight - instructionsBoxHeight - 2 * borderThickness, 
-            totalWidth - 4 * borderThickness, 
-            instructionsBoxHeight - 2 * borderThickness);
+            windowWidth - borderThickness * 2, 
+            instructionsBoxHeight - 2 * borderThickness
+        );
+        Font font = new Font(Font.MONOSPACED, Font.BOLD, 25);
+        guide.setFont(font);
+        
         add(guide); 
+        setSize(totalWidth, totalHeight);
 
         frame = new JFrame("Escape2D");
-        frame.setSize(totalWidth, totalHeight);
+        frame.setSize(totalWidth, totalHeight + 1);
         frame.add(this);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
@@ -63,40 +75,18 @@ public class App extends JPanel implements ActionListener, KeyListener {
         new App();
     }
 
-
-    
-    @Override
-    public void actionPerformed(ActionEvent e) { // resolves one turn
-        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
-        repaint(); // refresh graphics before turn
-        
-        player.takeTurn(); // moving, using items
-
-        if (player.x == map.endTile.x && player.y == map.endTile.y) {
-            resetLevel();
-        }
-        
-        for(EnemyTile enemy : enemies) {
-            enemy.takeTurn();
-        }
-    }
-
     @Override
     public void paintComponent(Graphics g) { 
         super.paintComponent(g);
 
         // Draw Borders, UI, Etc
         g.setColor(Color.CYAN);
-        g.drawRect(0, 0, totalWidth, totalHeight);
-        g.drawRect(1, 1, totalWidth - 2, totalHeight - 2);
+        g.drawRect(0, 0, totalWidth - 15, totalHeight - 37);
+        g.drawRect(1, 1, totalWidth - 16, totalHeight - 16);
         g.drawRect(borderThickness, borderThickness, windowWidth, windowHeight);
         g.drawRect(borderThickness - 1, borderThickness - 1, windowWidth + 2, windowHeight + 2);
+        g.drawRect(borderThickness * 2, windowHeight + borderThickness * 3, windowWidth - borderThickness * 2, instructionsBoxHeight - borderThickness * 2);
         
-        // g.setColor(Color.BLACK);
-        // g.fillRect(borderThickness * 2, borderThickness * 2 + windowHeight, totalWidth - 4 * borderThickness, bottomScreenBound - 4 * borderThickness);
-        
-
-
         // Draw Map -- Includes Enemies, Player, Items, Tiles
         for (MapTile[] tileRow : map.tileGrid) {
             for (MapTile tile : tileRow) {
@@ -133,38 +123,66 @@ public class App extends JPanel implements ActionListener, KeyListener {
     }
 
     public void keyPressed(KeyEvent e) {
-        int c=e.getKeyCode();
-        switch (c) {
+        int code = e.getKeyCode();
+
+        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
+
+        boolean success = true;
+        switch (code) {
             case KeyEvent.VK_A : {
-                player.move('L');
-                Save.actionSave(c);
+                success = player.move('L');
+                Save.actionSave(code);
                 break;
             } case KeyEvent.VK_D : {
-                player.move('R');
-                Save.actionSave(c);
+                success = player.move('R');
+                Save.actionSave(code);
                 break;
             } case KeyEvent.VK_W : {
-                player.move('U');
-                Save.actionSave(c);
+                success = player.move('U');
+                Save.actionSave(code);
                 break;
             } case KeyEvent.VK_S : {
-                player.move('D');
-                Save.actionSave(c);
+                success = player.move('D');
+                Save.actionSave(code);
                 break;
-            } case KeyEvent.VK_J : { // TODO make items JButtons
-                player.items.get(0).use();
-                Save.actionSave(c);
+            } case KeyEvent.VK_J : { 
+                if (player.items.isEmpty())
+                    success = false;
+                else { 
+                    player.items.get(0).use();
+                    Save.actionSave(code);
+                }
                 break;
             } case KeyEvent.VK_K : {
-                player.items.get(1).use();
-                Save.actionSave(c);
+                if (player.items.size() <= 2)
+                    success = false;
+                else {
+                    player.items.get(1).use();
+                    Save.actionSave(code); 
+                }
                 break;
             } case KeyEvent.VK_L : {
-                player.items.get(2).use();
-                Save.actionSave(c);
+                if (player.items.size() <= 3)
+                    success = false;
+                else {
+                    player.items.get(2).use();
+                    Save.actionSave(code);
+                }
                 break;
             }
         }
+
+        if (player.getDistance(map.endTile.x, map.endTile.y) <= 1) {
+            resetLevel();
+        }
+
+        if (success) {
+            for(EnemyTile enemy : enemies) {
+                enemy.takeTurn();
+            }
+        }
+
+        repaint();
     }
 
     public void keyReleased(KeyEvent e) {

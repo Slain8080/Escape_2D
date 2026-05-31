@@ -1,57 +1,30 @@
-package Escape2D;
+package escape2d;
 
 import java.util.ArrayList;
-
-import Escape2D.Constants.PlayerConstants;
+import escape2d.Constants.PlayerConstants;
 import java.awt.*;
 
-public class PlayerTile extends MapTile {
-
-    protected int hitPoints;
-    protected int damage;
-    protected int moveSpeed;
+public class PlayerTile extends EntityTile {
 
     protected ArrayList<ItemTile> items;
 
     public PlayerTile(Map map, int x, int y) {
-
         super(map, x, y);
+
+        items = new ArrayList<>();
 
         this.hitPoints = PlayerConstants.baseHealth;
         this.damage = PlayerConstants.baseDamage;
-        this.moveSpeed = PlayerConstants.baseSpeed;
+        this.moveSpeed = PlayerConstants.baseSpeed; // never increases rn
     }
 
     public void removeItem(ItemTile item) {
         items.remove(item);
     }
-
-    public void takeTurn() 
-    {
-        
+    public void addItem(ItemTile item) {
+        items.add(item);
     }
 
-    public void move(char dir) { // takes argument as player must provide control
-        switch (dir) {
-            case 'U' : {
-                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                    world.tileGrid[--y][x] = this;
-                    break;
-                } case 'D' : {
-                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                    world.tileGrid[++y][x] = this;
-                    break;
-                } case 'L' : {
-                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                    world.tileGrid[y][--x] = this;
-                    break;
-                } case 'R' : {
-                    world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                    world.tileGrid[y][++x] = this;
-                    break;
-                } 
-        }
-    }
 
     @Override
     public void draw(Graphics g) {
@@ -74,10 +47,8 @@ public class PlayerTile extends MapTile {
         return Math.sqrt((dx * dx) + (dy * dy));
     }
 
-    public void damage(int dmg) {
-        this.hitPoints -= dmg;
-        if(hitPoints <= 0) {
-            world.app.resetGame();
-        }    
+    @Override
+    public void die() {
+        world.app.resetGame();
     }
 }

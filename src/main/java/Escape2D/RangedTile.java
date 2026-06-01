@@ -23,27 +23,13 @@ public class RangedTile extends EnemyTile
 
     @Override
     public void takeTurn() {
-        // char d=super.direction(this);
-        // switch(d)
-        // {
-        //     case 'U':
-        //     this.move(0,1);
-        //     break;
-        //     case 'D':
-        //     this.move(0,-1);
-        //     break;
-        //     case 'L':
-        //     this.move(-1,0);
-        //     break;
-        //     case 'R':
-        //     this.move(1,0);
-        //     break;
-        // }
-        // Player p=world.getPlayer();
-        // if(p.getDistance(this)<=2)
-        // {
-        //     p.damage(this.damage/*_67*/);
-        // }
+        if(world.app.getPlayer().getDistance(this)>2)
+        {
+            move();
+        }else if(world.app.getPlayer().getDistance(this)==2 || world.app.getPlayer().getDistance(this)==1)
+        {
+            world.app.getPlayer().damage(1);
+        }
     }
 }
 
@@ -65,3 +51,4 @@ public class RangedTile extends EnemyTile
 
 
 //67 Courtesy of Lucas Thomas
+// putting the 'L' in Lucas Thomas

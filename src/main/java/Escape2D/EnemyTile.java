@@ -10,7 +10,8 @@ public abstract class EnemyTile extends MapTile {
         super(map, x, y);
     }
 
-    public void takeTurn() {
+    public void takeTurn() 
+    {
 
     }
 

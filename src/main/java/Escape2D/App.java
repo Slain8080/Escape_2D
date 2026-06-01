@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
-import javax.swing.JPanel; 
+import javax.swing.JPanel;
 
 import static Escape2D.Constants.DrawingConstants.*;
 
@@ -52,7 +52,7 @@ public class App extends JPanel implements ActionListener, KeyListener {
     }
 
 
-    private void resetLevel() { // resets the level/map when you beat the previous one
+    protected void resetLevel() { // resets the level/map when you beat the previous one
         enemies.clear();
         enemiesToAdd.clear();
         enemiesToDelete.clear();
@@ -72,18 +72,18 @@ public class App extends JPanel implements ActionListener, KeyListener {
 
     @Override
     public void actionPerformed(ActionEvent e) { // resolves one turn
-        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
-        repaint(); // refresh graphics before turn
+        // resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
+        // repaint(); // refresh graphics before turn
 
-        player.takeTurn(); // moving, using items
+        // player.takeTurn(); // moving, using items
 
-        if (player.xPos == map.endTile.x && player.yPos == map.endTile.y) {
-            resetLevel();
-        }
+        // if (player.xPos == map.endTile.x && player.yPos == map.endTile.y) {
+        //     resetLevel();
+        // }
 
-        for(EnemyTile enemy : enemies) {
-            enemy.takeTurn();
-        }
+        // for(EnemyTile enemy : enemies) {
+        //     enemy.takeTurn();
+        // }
     }
     public long getSeed()
     {
@@ -129,11 +129,20 @@ public class App extends JPanel implements ActionListener, KeyListener {
     }
     public void keyReleased(KeyEvent e)
     {
+        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
+        repaint(); // refresh graphics before turn
 
+        if (player.xPos == map.endTile.x && player.yPos == map.endTile.y) {
+            resetLevel();
+        }
+
+        for(EnemyTile enemy : enemies) {
+            enemy.takeTurn();
+        }
     }
     public void keyTyped(KeyEvent e)
     {
-
+        
     }
 
     @Override
@@ -158,13 +167,17 @@ public class App extends JPanel implements ActionListener, KeyListener {
     {
         return player;
     }
+    public ArrayList<EnemyTile> getEnemies()
+    {
+        return enemies;
+    }
     public void removeEnemy(EnemyTile enemy) { // schedule removing enemies for next tick
         enemiesToDelete.add(enemy);
     }
     public void addEnemy(EnemyTile enemy) { // schedule adding enemies for next tick
         enemiesToAdd.add(enemy);
     }
-    private void resolveEnemySpawnAndDeath() { // only called once at the start of each tick, so no adding things from several files at once
+    protected void resolveEnemySpawnAndDeath() { // only called once at the start of each tick, so no adding things from several files at once
         for (EnemyTile e : enemiesToDelete) {
             enemies.remove(e);
         }

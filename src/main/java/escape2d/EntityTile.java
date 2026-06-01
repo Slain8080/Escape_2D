@@ -50,6 +50,14 @@ public abstract class EntityTile extends MapTile {
     if (!target.isValid) { // make sure its not a wall
         return false;
     }
+    if (target instanceof EndTile) { // https://www.w3schools.com/java/ref_keyword_instanceof.asp
+        if (target instanceof EnemyTile) { } 
+        if (target instanceof PlayerTile) {
+            world.app.resetGame();
+        }
+        return false; // make sure enemies dont delete the end tile, and dont move after reset
+    }
+
     target.take(); // take the tile (only does anything if its an item)
     world.tileGrid[oldY][oldX] = new EmptyTile(world, oldX, oldY); // replace old tile
 

@@ -15,11 +15,12 @@ public abstract class EnemyTile extends EntityTile {
         world.app.removeEnemy(this);
     }
 
+    @Override
     public void takeTurn() {
         if (world.app.getPlayer().getDistance(this) > range) {
-            move(direction());
+            move(direction()); // TODO: seems to stop working at some point
         } else {
-            attack();
+            attack(); 
         }
     }
 

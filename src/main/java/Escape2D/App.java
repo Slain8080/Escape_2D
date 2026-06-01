@@ -125,8 +125,6 @@ public class App extends JPanel implements KeyListener {
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
-        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
-
         boolean success = true;
         switch (code) {
             case KeyEvent.VK_A : {
@@ -172,15 +170,15 @@ public class App extends JPanel implements KeyListener {
             }
         }
 
-        if (player.getDistance(map.endTile.x, map.endTile.y) <= 1) {
-            resetLevel();
-        }
+        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before they move
 
         if (success) {
             for(EnemyTile enemy : enemies) {
                 enemy.takeTurn();
             }
         }
+
+        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before we move again
 
         repaint();
     }

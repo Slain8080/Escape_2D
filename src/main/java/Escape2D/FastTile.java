@@ -9,6 +9,7 @@ public class FastTile extends EnemyTile
         super(map, x, y);
         this.damage = EnemyConstants.fastDamage;
         this.moveSpeed = EnemyConstants.fastMove;
+        this.range = 1;
     }
 
     @Override

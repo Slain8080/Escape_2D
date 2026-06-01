@@ -1,7 +1,7 @@
-package escape2d;
+package src.main.java.escape2d;
 
 import java.awt.*;
-import static escape2d.Constants.EnemyConstants.*;
+import static src.main.java.escape2d.Constants.EnemyConstants.*;
 
 public class RangedTile extends EnemyTile
 {

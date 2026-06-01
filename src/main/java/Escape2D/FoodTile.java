@@ -1,4 +1,4 @@
-package escape2d;
+package src.main.java.escape2d;
 
 public class FoodTile extends ItemTile {
     public FoodTile(Map map, int x, int y) {

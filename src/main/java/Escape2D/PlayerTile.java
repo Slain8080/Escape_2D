@@ -1,7 +1,7 @@
-package escape2d;
+package src.main.java.escape2d;
 
 import java.util.ArrayList;
-import escape2d.Constants.PlayerConstants;
+import src.main.java.escape2d.Constants.PlayerConstants;
 import java.awt.*;
 
 public class PlayerTile extends EntityTile {

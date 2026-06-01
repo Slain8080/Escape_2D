@@ -1,8 +1,8 @@
-package escape2d;
+package src.main.java.escape2d;
 
 //https://en.wikipedia.org/wiki/Static_import#:~:text=Static%20import%20is%20a%20feature,the%20field%20has%20been%20defined, 
 //https://docs.oracle.com/javase/8/docs/technotes/guides/language/static-import.html
-import static escape2d.Constants.DrawingConstants.*; 
+import static src.main.java.escape2d.Constants.DrawingConstants.*; 
 
 import java.awt.*;
 import java.awt.event.*;

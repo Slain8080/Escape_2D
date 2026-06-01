@@ -1,9 +1,9 @@
-package escape2d;
+package src.main.java.escape2d;
 
 import java.util.ArrayList;
 import java.util.Random;
 
-import escape2d.Constants.DrawingConstants;
+import src.main.java.escape2d.Constants.DrawingConstants;
 
 public class Map {
 

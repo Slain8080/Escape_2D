@@ -1,4 +1,4 @@
-package escape2d;
+package src.main.java.escape2d;
 
 import java.io.*;
 import java.util.*;

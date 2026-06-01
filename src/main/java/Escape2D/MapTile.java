@@ -1,9 +1,9 @@
-package escape2d;
+package src.main.java.escape2d;
 
 import java.awt.Color;
 import java.awt.Graphics;
 
-import static escape2d.Constants.DrawingConstants.*;
+import static src.main.java.escape2d.Constants.DrawingConstants.*;
 
 public abstract class MapTile { 
     

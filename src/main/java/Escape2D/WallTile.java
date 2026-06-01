@@ -1,4 +1,4 @@
-package Escape2D;
+package escape2d;
 
 import java.awt.Graphics;
 import java.awt.*;
@@ -6,6 +6,7 @@ import java.awt.*;
 public class WallTile extends MapTile {
     public WallTile(Map world, int x, int y) {
         super(world, x, y);
+        isValid = false;
     }
 
     @Override

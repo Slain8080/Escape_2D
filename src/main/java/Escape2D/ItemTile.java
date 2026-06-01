@@ -1,4 +1,4 @@
-package Escape2D;
+package escape2d;
 
 import java.awt.*;
 
@@ -8,6 +8,12 @@ public abstract class ItemTile extends MapTile { // TODO make items/enemies chec
         super(map, x, y);
     }
 
+    @Override
+    public void take() {
+        world.app.getPlayer().addItem(this);
+    }
+
+    @Override
     public void use() {
         world.app.getPlayer().removeItem(this);
     }

@@ -1,4 +1,4 @@
-package Escape2D;
+package escape2d;
 
 import java.io.*;
 import java.util.*;
@@ -87,6 +87,8 @@ public class Save
                     enemy.takeTurn();
                 }
             }
+
+            sc.close();
         } catch (Exception e) {
             
         }

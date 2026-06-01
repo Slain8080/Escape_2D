@@ -1,24 +1,31 @@
-package Escape2D;
+package escape2d;
 
 import java.awt.Color;
 import java.awt.Graphics;
 
-import static Escape2D.Constants.DrawingConstants.*;
+import static escape2d.Constants.DrawingConstants.*;
 
-public class MapTile { 
+public abstract class MapTile { 
     
     protected Map world;
     protected int x, y;
+    protected boolean isValid;
 
     public MapTile(Map world, int x, int y) {
         this.world = world;
         this.x = x;
         this.y = y;
+
+        isValid = true;
     }
 
     public void draw(Graphics g) {
         
     }
+
+    public void take() {} // for player and enemies
+    public void takeTurn() {} // for items
+    public void use() {} // for items
 
     public int getX() {
         return x;

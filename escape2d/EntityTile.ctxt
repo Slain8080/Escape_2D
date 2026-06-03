@@ -1,0 +1,11 @@
+#BlueJ class context
+comment0.target=EntityTile
+comment1.params=map\ x\ y
+comment1.target=EntityTile(Map,\ int,\ int)
+comment2.params=dmg
+comment2.target=void\ damage(int)
+comment3.params=
+comment3.target=void\ die()
+comment4.params=dir
+comment4.target=boolean\ move(char)
+numComments=5

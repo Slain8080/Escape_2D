@@ -1,7 +1,7 @@
-package Escape2D;
+package escape2d;
 
 import java.awt.*;
-import static Escape2D.Constants.EnemyConstants.*;
+import static escape2d.Constants.EnemyConstants.*;
 
 public class RangedTile extends EnemyTile
 {
@@ -9,27 +9,12 @@ public class RangedTile extends EnemyTile
         super(map, x, y);
         this.damage = rangeDamage;
         this.moveSpeed = rangeMove;
-    }
-    @Override
-    public void move()
-    {
-        
+        this.range = 2;
     }
 
     @Override
     public void draw(Graphics g) {
         drawTile(g, x, y, Color.MAGENTA);
-    }
-
-    @Override
-    public void takeTurn() {
-        if(world.app.getPlayer().getDistance(this)>2)
-        {
-            move();
-        }else if(world.app.getPlayer().getDistance(this)==2 || world.app.getPlayer().getDistance(this)==1)
-        {
-            world.app.getPlayer().damage(1);
-        }
     }
 }
 

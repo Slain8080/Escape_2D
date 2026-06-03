@@ -1,48 +1,39 @@
-package Escape2D;
+package escape2d;
 
-public abstract class EnemyTile extends MapTile {
+public abstract class EnemyTile extends EntityTile {
 
-    protected int hitPoints;
-    protected int damage;
-    protected int moveSpeed;
+    protected int range;
 
     public EnemyTile(Map map, int x, int y) {
         super(map, x, y);
+
+        world.app.addEnemy(this);
     }
 
-    public void takeTurn() 
-    {
-
+    @Override
+    public void die() {
+        world.app.removeEnemy(this);
     }
 
-    public void move() {
-        switch (direction()) {
-            case 'U' : {
-                world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                world.tileGrid[y --][x] = this;
-                break;
-            } case 'D' : {
-                world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                world.tileGrid[y ++][x] = this;
-                break;
-            } case 'L' : {
-                world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                world.tileGrid[y][x --] = this;
-                break;
-            } case 'R' : {
-                world.tileGrid[y][x] = new EmptyTile(world, x, y);
-                world.tileGrid[y][x ++] = this;
-                break;
-            }
+    @Override
+    public void takeTurn() {
+        if (world.app.getPlayer().getDistance(this) > range) {
+            move(direction()); // TODO: seems to stop working at some point
+        } else {
+            attack(); 
         }
+    }
+
+    public void attack() {
+        world.app.getPlayer().damage(this.damage);
     }
     
     public char direction() {
-        Player player = world.app.getPlayer();
-        char dir ='a';
+        PlayerTile player = world.app.getPlayer();
+        char dir ='N';
 
-        int dy = this.y - player.yPos;
-        int dx = this.x - player.xPos;
+        int dy = this.y - player.y;
+        int dx = this.x - player.x;
 
         // X X P
         // X E X

@@ -19,6 +19,9 @@ public abstract class EnemyTile extends EntityTile {
     public void takeTurn() {
         if (world.app.getPlayer().getDistance(this) > range) {
             move(direction()); // TODO: seems to stop working at some point
+        }else if(world.app.getPlayer().getDistance(this)==0)
+        {
+            this.die();
         } else {
             attack(); 
         }

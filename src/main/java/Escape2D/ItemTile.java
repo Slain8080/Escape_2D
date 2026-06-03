@@ -6,11 +6,17 @@ public abstract class ItemTile extends MapTile { // TODO make items/enemies chec
 
     public ItemTile(Map map, int x, int y) {
         super(map, x, y);
+
+        world.app.addItem(this);
     }
 
     @Override
     public void take() {
-        world.app.getPlayer().addItem(this);
+        if(world.app.getPlayer().getDistance(this.getX(),this.getY())==0)
+        {
+            world.app.getPlayer().addItem(this);
+            world.app.removeItem(this);
+        }
     }
 
     @Override

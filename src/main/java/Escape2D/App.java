@@ -18,7 +18,7 @@ public class App extends JPanel implements KeyListener {
     private long seed;
     private PlayerTile player;
     private Map map;
-
+    private final ArrayList<ItemTile> items;
     private final ArrayList<EnemyTile> enemies; // list of enemies that will have enemies added and removed often
     private final ArrayList<EnemyTile> enemiesToAdd; // list of enemies to add (for avoiding issues by editing main list in several files at once) 
     private final ArrayList<EnemyTile> enemiesToDelete; // list of enemies to remove (also for avoiding such issues) 
@@ -30,6 +30,7 @@ public class App extends JPanel implements KeyListener {
         enemies = new ArrayList<>(); // init enemy list 
         enemiesToAdd = new ArrayList<>(); 
         enemiesToDelete = new ArrayList<>(); 
+        items = new ArrayList<>();
         try 
         {
             FileReader file=new FileReader(Save.saveFile);
@@ -137,6 +138,7 @@ public class App extends JPanel implements KeyListener {
         enemies.clear();
         enemiesToAdd.clear();
         enemiesToDelete.clear();
+        items.clear();
 
         seed = System.currentTimeMillis(); 
         map = new Map(this, seed);
@@ -248,5 +250,12 @@ public class App extends JPanel implements KeyListener {
     public Map getMap()
     {
         return map;
+    }
+    public void removeItem(ItemTile item) { // schedule removing enemies for next tick
+        items.remove(item);
+    }
+
+    public void addItem(ItemTile item) { // schedule adding enemies for next tick
+        items.add(item);
     }
 }

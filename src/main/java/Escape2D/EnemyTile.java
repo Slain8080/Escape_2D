@@ -36,22 +36,22 @@ public abstract class EnemyTile extends EntityTile {
         int dx = this.x - player.x;
 
         // X X P
-        // X E X
         // X X X
-        // dy = 1 : Move Up 
+        // X E X
+        // dy = 2 : Move Up (Chosen as 2 > 1)
         // dx = -1 : Move Right
 
-        if (dy >= dx) {
+        if (Math.abs(dy) >= Math.abs(dx)) {
             if(dy > 0) {
-                dir='U';
+                dir = 'U';
             } else if(dy < 0) {
-                dir='D';
+                dir = 'D';
             }
-        } else if (dx > dy) {
+        } else {
             if(dx > 0) {
-                dir='L';
+                dir = 'L';
             } if(dx < 0) {
-                dir='R';
+                dir = 'R';
             }
         }
         return dir;

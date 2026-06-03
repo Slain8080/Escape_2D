@@ -19,6 +19,8 @@ public class App extends JPanel implements KeyListener {
     private PlayerTile player;
     private Map map;
 
+    private boolean drawItem = false;
+
     private final ArrayList<EnemyTile> enemies; // list of enemies that will have enemies added and removed often
     private final ArrayList<EnemyTile> enemiesToAdd; // list of enemies to add (for avoiding issues by editing main list in several files at once) 
     private final ArrayList<EnemyTile> enemiesToDelete; // list of enemies to remove (also for avoiding such issues) 
@@ -122,6 +124,10 @@ public class App extends JPanel implements KeyListener {
                 tile.draw(g); 
             }
         }
+
+        if (drawItem) {
+            MapTile.drawTile(g, player.x, player.y, Color.CYAN);
+        }
     }
 
     public void resolveEnemySpawnAndDeath() { // only called once at the start of each tick, so no adding things from several files at once
@@ -143,12 +149,15 @@ public class App extends JPanel implements KeyListener {
         player.x = map.startTile.x;
         player.y = map.startTile.y;
 
+        repaint();
+
         // TODO Write new seed to save, and all items on char from last level
     }
 
-    public void resetGame() { // for when you die, deletes the player too not just the map
+    public void resetGame() { // for when you die, resets the player too not just the map
         resetLevel();
         player = new PlayerTile(map, map.startTile.x, map.startTile.y);
+        repaint();
     }
 
     public void keyPressed(KeyEvent e) {
@@ -202,8 +211,9 @@ public class App extends JPanel implements KeyListener {
         resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before they move
 
         if (success) {
-            for(EnemyTile enemy : enemies) {
-                enemy.takeTurn();
+            for (EnemyTile enemy : new ArrayList<>(enemies)) { // this way it stops giving errors
+                if (enemies.contains(enemy))
+                    enemy.takeTurn();
             }
         }
 
@@ -248,5 +258,9 @@ public class App extends JPanel implements KeyListener {
     public Map getMap()
     {
         return map;
+    }
+
+    public void useItem() {
+        drawItem = true;
     }
 }

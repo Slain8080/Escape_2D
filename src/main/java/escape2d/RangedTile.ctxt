@@ -1,7 +1,0 @@
-#BlueJ class context
-comment0.target=RangedTile
-comment1.params=map\ x\ y
-comment1.target=RangedTile(Map,\ int,\ int)
-comment2.params=g
-comment2.target=void\ draw(java.awt.Graphics)
-numComments=3

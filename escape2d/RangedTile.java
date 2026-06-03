@@ -1,13 +1,12 @@
 
 import java.awt.*;
-import static src.main.java.escape2d.Constants.EnemyConstants.*;
 
 public class RangedTile extends EnemyTile
 {
     public RangedTile(Map map, int x, int y) {
         super(map, x, y);
-        this.damage = rangeDamage;
-        this.moveSpeed = rangeMove;
+        this.damage = Constants.rangeDamage;
+        this.moveSpeed =Constants.rangeMove;
     }
 
     @Override

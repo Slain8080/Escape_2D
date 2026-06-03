@@ -163,49 +163,73 @@ public class App extends JPanel implements KeyListener {
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
-        boolean success = true;
         switch (code) {
             case KeyEvent.VK_A : {
-                success = player.move('L');
-                Save.actionSave(code);
+                actionTurn('A', false);
                 break;
             } case KeyEvent.VK_D : {
-                success = player.move('R');
-                Save.actionSave(code);
+                actionTurn('D', false);
                 break;
             } case KeyEvent.VK_W : {
-                success = player.move('U');
-                Save.actionSave(code);
+                actionTurn('W', false);
                 break;
             } case KeyEvent.VK_S : {
-                success = player.move('D');
-                Save.actionSave(code);
+                actionTurn('S', false);
                 break;
             } case KeyEvent.VK_J : { 
+                actionTurn('J', false);
+                break;
+            } case KeyEvent.VK_K : {
+                actionTurn('K', false);
+                break;
+            } case KeyEvent.VK_L : {
+                actionTurn('L', false);
+                break;
+            }
+        }
+    }
+
+    public void actionTurn(char c, boolean fromSave) {
+        boolean success = true;
+        switch (c) {
+            case 'A' : {
+                success = player.move('L');
+                break;
+            } case 'D' : {
+                success = player.move('R');
+                break;
+            } case 'W' : {
+                success = player.move('U');
+                break;
+            } case 'S' : {
+                success = player.move('D');
+                break;
+            } case 'J' : { 
                 if (player.items.isEmpty())
                     success = false;
                 else { 
                     player.items.get(0).use();
-                    Save.actionSave(code);
                 }
                 break;
-            } case KeyEvent.VK_K : {
+            } case 'K' : {
                 if (player.items.size() <= 2)
                     success = false;
                 else {
                     player.items.get(1).use();
-                    Save.actionSave(code); 
                 }
                 break;
-            } case KeyEvent.VK_L : {
+            } case 'L' : {
                 if (player.items.size() <= 3)
                     success = false;
                 else {
                     player.items.get(2).use();
-                    Save.actionSave(code);
                 }
                 break;
             }
+        }
+
+        if(success && !fromSave) {
+            Save.actionSave(c);
         }
 
         resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before they move

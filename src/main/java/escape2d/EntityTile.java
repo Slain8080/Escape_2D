@@ -51,14 +51,16 @@ public abstract class EntityTile extends MapTile {
         return false;
     }
     if (target instanceof EndTile) { // https://www.w3schools.com/java/ref_keyword_instanceof.asp
-        if (target instanceof EnemyTile) { } 
-        if (target instanceof PlayerTile) {
+        if (this instanceof EnemyTile) { } 
+        if (this instanceof PlayerTile) {
             world.app.resetGame();
         }
         return false; // make sure enemies dont delete the end tile, and dont move after reset
     }
-
-    target.take(); // take the tile (only does anything if its an item)
+    
+    if (this instanceof PlayerTile) 
+        target.take(); // take the tile (only does anything if its an item)
+    
     world.tileGrid[oldY][oldX] = new EmptyTile(world, oldX, oldY); // replace old tile
 
     x = newX;

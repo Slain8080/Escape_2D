@@ -51,6 +51,7 @@ public class PlayerTile extends EntityTile {
 
     @Override
     public void die() {
-        world.app.resetGame();
+        world.app.addPanel(new EndScreenLose(world.app));
+        world.app.setPlaying(false);
     }
 }

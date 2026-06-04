@@ -18,7 +18,7 @@ public class App extends JPanel implements KeyListener {
     private long seed;
     private PlayerTile player;
     private Map map;
-
+    private boolean playing;
     private boolean drawItem = false;
 
     private final ArrayList<EnemyTile> enemies; // list of enemies that will have enemies added and removed often
@@ -28,6 +28,8 @@ public class App extends JPanel implements KeyListener {
     public App() { // initialize everything, and set up JTextArea, JPanel (this) and JFrame 
 
         // TODO check saves first 
+
+        System.out.println("App Made");
 
         enemies = new ArrayList<>(); // init enemy list 
         enemiesToAdd = new ArrayList<>(); 
@@ -57,7 +59,7 @@ public class App extends JPanel implements KeyListener {
 
         setBorder(BorderFactory.createLineBorder(Color.CYAN)); // https://docs.oracle.com/javase/tutorial/uiswing/painting/step2.html
         setBackground(Color.BLUE);
-        setLayout(null);
+        setLayout(null); // TODO fix so buttons appear
         setFocusable(true);
 
         addKeyListener(this);
@@ -82,7 +84,7 @@ public class App extends JPanel implements KeyListener {
         frame = new JFrame("Escape2D");
         frame.setSize(totalWidth, totalHeight + 1);
         frame.add(this);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
         frame.setVisible(true);
         try 
@@ -99,7 +101,7 @@ public class App extends JPanel implements KeyListener {
         } catch (Exception e) {
             
         }
-        
+        playing = true;
     }
 
     public static void main(String[] args) {
@@ -190,21 +192,26 @@ public class App extends JPanel implements KeyListener {
     }
 
     public void actionTurn(char c, boolean fromSave) {
+        if (!playing) {
+            return;
+        }
+
         boolean success = true;
         switch (c) {
-            case 'A' : {
-                success = player.move('L');
-                break;
-            } case 'D' : {
-                success = player.move('R');
-                break;
-            } case 'W' : {
-                success = player.move('U');
-                break;
-            } case 'S' : {
-                success = player.move('D');
-                break;
-            } case 'J' : { 
+            // case 'A' : {
+            //     success = player.move('A');
+            //     break;
+            // } case 'D' : {
+            //     success = player.move('D');
+            //     break;
+            // } case 'W' : {
+            //     success = player.move('W');
+            //     break;
+            // } case 'S' : {
+            //     success = player.move('S');
+            //     break;
+            // } 
+            case 'J' : { 
                 if (player.items.isEmpty())
                     success = false;
                 else { 
@@ -225,6 +232,8 @@ public class App extends JPanel implements KeyListener {
                     player.items.get(2).use();
                 }
                 break;
+            } default : {
+                success = player.move(c);
             }
         }
 
@@ -286,5 +295,22 @@ public class App extends JPanel implements KeyListener {
 
     public void useItem() {
         drawItem = true;
+    }
+
+    public void addPanel(JPanel panel) {
+        frame.add(panel);
+        frame.setComponentZOrder(panel, 0); // https://stackoverflow.com/questions/3360898/jpanel-component-draw-order
+        frame.revalidate();
+        frame.repaint();
+    }
+    public void removePanel(JPanel panel) {
+        frame.remove(panel);
+        frame.setComponentZOrder(panel, 0);
+        frame.revalidate();
+        frame.repaint();
+    }
+
+    public void setPlaying(boolean bool) {
+        playing = bool;
     }
 }

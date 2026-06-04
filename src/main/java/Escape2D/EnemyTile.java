@@ -6,7 +6,6 @@ public abstract class EnemyTile extends EntityTile {
 
     public EnemyTile(Map map, int x, int y) {
         super(map, x, y);
-
         world.app.addEnemy(this);
     }
 
@@ -43,15 +42,15 @@ public abstract class EnemyTile extends EntityTile {
 
         if (Math.abs(dy) >= Math.abs(dx)) {
             if(dy > 0) {
-                dir = 'U';
+                dir = 'W';
             } else if(dy < 0) {
-                dir = 'D';
+                dir = 'S';
             }
         } else {
             if(dx > 0) {
-                dir = 'L';
+                dir = 'A';
             } if(dx < 0) {
-                dir = 'R';
+                dir = 'D';
             }
         }
         return dir;

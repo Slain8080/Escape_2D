@@ -4,7 +4,7 @@ package escape2d;
 public class Constants {
     // PLAYER Constants
     public class PlayerConstants { 
-        public final static int baseHealth = 20;
+        public final static int baseHealth = 200;
         public final static int baseDamage = 100;
         public final static int baseSpeed = 1;
     }

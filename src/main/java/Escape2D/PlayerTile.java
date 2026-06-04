@@ -18,6 +18,8 @@ public class PlayerTile extends EntityTile {
         this.moveSpeed = PlayerConstants.baseSpeed; // never increases rn
 
         // isValid = false; // seems to do nothing
+
+        world.app.setPlaying(true);
     }
 
     public void removeItem(ItemTile item) {
@@ -43,14 +45,15 @@ public class PlayerTile extends EntityTile {
 
     public double getDistance(int x,int y)
     {
-        int dx = x-this.x;
-        int dy = y-this.y;
+        int dx = x - this.x;
+        int dy = y - this.y;
 
         return Math.sqrt((dx * dx) + (dy * dy));
     }
 
     @Override
     public void die() {
+        world.app.setPlaying(false);
         world.app.resetGame();
     }
 }

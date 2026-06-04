@@ -19,6 +19,7 @@ public class App extends JPanel implements KeyListener {
     private PlayerTile player;
     private Map map;
 
+    private boolean playing = true;
     private boolean drawItem = false;
 
     private final ArrayList<EnemyTile> enemies; // list of enemies that will have enemies added and removed often
@@ -127,6 +128,7 @@ public class App extends JPanel implements KeyListener {
 
         if (drawItem) {
             MapTile.drawTile(g, player.x, player.y, Color.CYAN);
+            drawItem = false;
         }
     }
 
@@ -137,6 +139,10 @@ public class App extends JPanel implements KeyListener {
         for (EnemyTile e : enemiesToAdd) {
             enemies.add(e);
         }
+
+        enemiesToAdd.clear();
+        enemiesToDelete.clear();
+
     }
 
     public void resetLevel() { // resets the level/map when you beat the previous one
@@ -149,6 +155,8 @@ public class App extends JPanel implements KeyListener {
         player.x = map.startTile.x;
         player.y = map.startTile.y;
 
+        playing = true;
+
         repaint();
 
         // TODO Write new seed to save, and all items on char from last level
@@ -157,6 +165,7 @@ public class App extends JPanel implements KeyListener {
     public void resetGame() { // for when you die, resets the player too not just the map
         resetLevel();
         player = new PlayerTile(map, map.startTile.x, map.startTile.y);
+        map.tileGrid[map.startTile.y][map.startTile.x] = player;
         repaint();
     }
 
@@ -190,19 +199,20 @@ public class App extends JPanel implements KeyListener {
     }
 
     public void actionTurn(char c, boolean fromSave) {
+        repaint();
         boolean success = true;
         switch (c) {
             case 'A' : {
-                success = player.move('L');
+                success = player.move('A');
                 break;
             } case 'D' : {
-                success = player.move('R');
+                success = player.move('D');
                 break;
             } case 'W' : {
-                success = player.move('U');
+                success = player.move('W');
                 break;
             } case 'S' : {
-                success = player.move('D');
+                success = player.move('S');
                 break;
             } case 'J' : { 
                 if (player.items.isEmpty())
@@ -286,5 +296,9 @@ public class App extends JPanel implements KeyListener {
 
     public void useItem() {
         drawItem = true;
+    }
+
+    public void setPlaying (boolean bool) {
+        playing = bool;
     }
 }

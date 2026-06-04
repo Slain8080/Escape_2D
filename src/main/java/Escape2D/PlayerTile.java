@@ -16,6 +16,8 @@ public class PlayerTile extends EntityTile {
         this.hitPoints = PlayerConstants.baseHealth;
         this.damage = PlayerConstants.baseDamage;
         this.moveSpeed = PlayerConstants.baseSpeed; // never increases rn
+
+        // isValid = false; // seems to do nothing
     }
 
     public void removeItem(ItemTile item) {

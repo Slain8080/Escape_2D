@@ -22,6 +22,7 @@ public abstract class ItemTile extends MapTile { // TODO make items/enemies chec
     @Override
     public void use() {
         world.app.getPlayer().removeItem(this);
+        world.app.useItem();
     }
 
     @Override

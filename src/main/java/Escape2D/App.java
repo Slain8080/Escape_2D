@@ -19,6 +19,9 @@ public class App extends JPanel implements KeyListener {
     private PlayerTile player;
     private Map map;
     private final ArrayList<ItemTile> items;
+
+    private boolean drawItem = false;
+
     private final ArrayList<EnemyTile> enemies; // list of enemies that will have enemies added and removed often
     private final ArrayList<EnemyTile> enemiesToAdd; // list of enemies to add (for avoiding issues by editing main list in several files at once) 
     private final ArrayList<EnemyTile> enemiesToDelete; // list of enemies to remove (also for avoiding such issues) 
@@ -123,6 +126,10 @@ public class App extends JPanel implements KeyListener {
                 tile.draw(g); 
             }
         }
+
+        if (drawItem) {
+            MapTile.drawTile(g, player.x, player.y, Color.CYAN);
+        }
     }
 
     public void resolveEnemySpawnAndDeath() { // only called once at the start of each tick, so no adding things from several files at once
@@ -145,67 +152,95 @@ public class App extends JPanel implements KeyListener {
         player.x = map.startTile.x;
         player.y = map.startTile.y;
 
+        repaint();
+
         // TODO Write new seed to save, and all items on char from last level
     }
 
-    public void resetGame() { // for when you die, deletes the player too not just the map
+    public void resetGame() { // for when you die, resets the player too not just the map
         resetLevel();
         player = new PlayerTile(map, map.startTile.x, map.startTile.y);
+        repaint();
     }
 
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
-        boolean success = true;
         switch (code) {
             case KeyEvent.VK_A : {
-                success = player.move('L');
-                Save.actionSave(code);
+                actionTurn('A', false);
                 break;
             } case KeyEvent.VK_D : {
-                success = player.move('R');
-                Save.actionSave(code);
+                actionTurn('D', false);
                 break;
             } case KeyEvent.VK_W : {
-                success = player.move('U');
-                Save.actionSave(code);
+                actionTurn('W', false);
                 break;
             } case KeyEvent.VK_S : {
-                success = player.move('D');
-                Save.actionSave(code);
+                actionTurn('S', false);
                 break;
             } case KeyEvent.VK_J : { 
+                actionTurn('J', false);
+                break;
+            } case KeyEvent.VK_K : {
+                actionTurn('K', false);
+                break;
+            } case KeyEvent.VK_L : {
+                actionTurn('L', false);
+                break;
+            }
+        }
+    }
+
+    public void actionTurn(char c, boolean fromSave) {
+        boolean success = true;
+        switch (c) {
+            case 'A' : {
+                success = player.move('L');
+                break;
+            } case 'D' : {
+                success = player.move('R');
+                break;
+            } case 'W' : {
+                success = player.move('U');
+                break;
+            } case 'S' : {
+                success = player.move('D');
+                break;
+            } case 'J' : { 
                 if (player.items.isEmpty())
                     success = false;
                 else { 
                     player.items.get(0).use();
-                    Save.actionSave(code);
                 }
                 break;
-            } case KeyEvent.VK_K : {
+            } case 'K' : {
                 if (player.items.size() <= 2)
                     success = false;
                 else {
                     player.items.get(1).use();
-                    Save.actionSave(code); 
                 }
                 break;
-            } case KeyEvent.VK_L : {
+            } case 'L' : {
                 if (player.items.size() <= 3)
                     success = false;
                 else {
                     player.items.get(2).use();
-                    Save.actionSave(code);
                 }
                 break;
             }
         }
 
+        if(success && !fromSave) {
+            Save.actionSave(c);
+        }
+
         resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before they move
 
         if (success) {
-            for(EnemyTile enemy : enemies) {
-                enemy.takeTurn();
+            for (EnemyTile enemy : new ArrayList<>(enemies)) { // this way it stops giving errors
+                if (enemies.contains(enemy))
+                    enemy.takeTurn();
             }
         }
 
@@ -257,5 +292,8 @@ public class App extends JPanel implements KeyListener {
 
     public void addItem(ItemTile item) { // schedule adding enemies for next tick
         items.add(item);
+    }
+    public void useItem() {
+        drawItem = true;
     }
 }

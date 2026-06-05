@@ -1,8 +1,6 @@
 import java.awt.Color;
 import java.awt.Graphics;
 
-import static Constants.DrawingConstants.*;
-
 // Maptiles are the basic unit of the game, basically everything is a maptile, allowing them to easily 
 // change states on the map and fond each other using a cartesian coordinate system
 public abstract class MapTile { 
@@ -36,10 +34,10 @@ public abstract class MapTile {
 
     public static void drawTile(Graphics g, int x, int y, Color colour) { // draws a tile of a given color at the tiles coordinates
         g.setColor(colour);
-        g.fillRect (borderThickness + x * tileSize,
-                    borderThickness + y * tileSize,
-                    tileSize, 
-                    tileSize
+        g.fillRect (Constants.borderThickness + x * Constants.tileSize,
+                    Constants.borderThickness + y * Constants.tileSize,
+                    Constants.tileSize, 
+                    Constants.tileSize
                    );
     }
 }

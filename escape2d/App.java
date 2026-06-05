@@ -1,6 +1,3 @@
-//https://en.wikipedia.org/wiki/Static_import#:~:text=Static%20import%20is%20a%20feature,the%20field%20has%20been%20defined, 
-//https://docs.oracle.com/javase/8/docs/technotes/guides/language/static-import.html
-import static Constants.DrawingConstants.*; 
 
 import java.awt.*;
 import java.awt.event.*;
@@ -55,26 +52,27 @@ public class App extends JPanel implements KeyListener { // the main class, ties
         setFocusable(true);
 
         addKeyListener(this);
+    
         
-        JTextArea guide = new JTextArea(instructions);
-        guide.setSize(windowWidth - borderThickness * 2, instructionsBoxHeight);
+        JTextArea guide = new JTextArea(Constants.instructions);
+        guide.setSize(Constants.windowWidth - Constants.borderThickness * 2, Constants.instructionsBoxHeight);
         guide.setLineWrap(true);
         guide.setEditable(false);
         guide.setBackground(Color.LIGHT_GRAY);
         guide.setBounds(
-            2 * borderThickness, 
-            totalHeight - instructionsBoxHeight - 2 * borderThickness, 
-            windowWidth - borderThickness * 2, 
-            instructionsBoxHeight - 2 * borderThickness
+            2 * Constants.borderThickness, 
+            Constants.totalHeight - Constants.instructionsBoxHeight - 2 * Constants.borderThickness, 
+            Constants.windowWidth - Constants.borderThickness * 2, 
+            Constants.instructionsBoxHeight - 2 * Constants.borderThickness
         );
         Font font = new Font(Font.MONOSPACED, Font.BOLD, 25);
         guide.setFont(font);
         
         add(guide); 
-        setSize(totalWidth, totalHeight);
+        setSize(Constants.totalWidth, Constants.totalHeight);
 
         frame = new JFrame("Escape2D");
-        frame.setSize(totalWidth, totalHeight + 1);
+        frame.setSize(Constants.totalWidth, Constants.totalHeight + 1);
         frame.add(this);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
@@ -103,11 +101,11 @@ public class App extends JPanel implements KeyListener { // the main class, ties
 
         // Draw Borders, UI, Etc
         g.setColor(Color.CYAN);
-        g.drawRect(0, 0, totalWidth - 15, totalHeight - 37);
-        g.drawRect(1, 1, totalWidth - 16, totalHeight - 16);
-        g.drawRect(borderThickness, borderThickness, windowWidth, windowHeight);
-        g.drawRect(borderThickness - 1, borderThickness - 1, windowWidth + 2, windowHeight + 2);
-        g.drawRect(borderThickness * 2, windowHeight + borderThickness * 3, windowWidth - borderThickness * 2, instructionsBoxHeight - borderThickness * 2);
+        g.drawRect(0, 0, Constants.totalWidth - 15, Constants.totalHeight - 37);
+        g.drawRect(1, 1, Constants.totalWidth - 16, Constants.totalHeight - 16);
+        g.drawRect(Constants.borderThickness, Constants.borderThickness, Constants.windowWidth, Constants.windowHeight);
+        g.drawRect(Constants.borderThickness - 1, Constants.borderThickness - 1, Constants.windowWidth + 2, Constants.windowHeight + 2);
+        g.drawRect(Constants.borderThickness * 2, Constants.windowHeight + Constants.borderThickness * 3, Constants.windowWidth - Constants.borderThickness * 2, Constants.instructionsBoxHeight - Constants.borderThickness * 2);
         
         // Draw Map -- Includes Enemies, Player, Items, Tiles
         for (MapTile[] tileRow : map.tileGrid) {
@@ -123,7 +121,7 @@ public class App extends JPanel implements KeyListener { // the main class, ties
 
         // drawing health bar
         g.setColor(Color.RED);
-        g.drawRect(borderThickness, borderThickness, 5 * tileSize, tileSize);
+        g.drawRect(Constants.borderThickness, Constants.borderThickness, 5 * Constants.tileSize, Constants.tileSize);
         for (int x = 0; x < player.getHitPoints(); x ++) {
             MapTile.drawTile(g, x, 0, Color.RED);
         }
@@ -252,7 +250,7 @@ public class App extends JPanel implements KeyListener { // the main class, ties
             }
 
             if(!fromSave) 
-                Save.actionSave(c);
+                saveSystem.actionSave(c);
         }
 
         resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before we move again

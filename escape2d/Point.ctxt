@@ -3,5 +3,5 @@ comment0.target=Point
 comment1.params=x\ y
 comment1.target=Point(int,\ int)
 comment2.params=aPoint
-comment2.target=boolean\ equals(src.main.java.escape2d.Point)
+comment2.target=boolean\ equals(Point)
 numComments=3

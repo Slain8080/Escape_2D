@@ -4,7 +4,7 @@ import java.io.*;
 import java.util.*;
 public class Save
 {
-    private static String saveFile = "Esc2DSaveFile.txt";
+    public static final String saveFile = "Esc2DSaveFile.txt";
     public Save(App world)
     {
         try
@@ -15,7 +15,6 @@ public class Save
         }
         catch(Exception e) { }
     }
-
 
     public static void actionSave(int c)
     {

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import Constants.PlayerConstants.*;
 import java.awt.*;
 
 
@@ -21,9 +20,9 @@ public class PlayerTile extends EntityTile {
 
         items = new ArrayList<>();
 
-        this.hitPoints = baseHealth;
-        this.damage = baseDamage;
-        this.moveSpeed = baseSpeed; // never increases rn
+        this.hitPoints = Constants.baseHealth;
+        this.damage = Constants.baseDamage;
+        this.moveSpeed = Constants.baseSpeed; // never increases rn
         this.shield = 0;
         isValid = false;
 

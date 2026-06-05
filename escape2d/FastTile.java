@@ -1,12 +1,11 @@
 
 import java.awt.*;
-import static escape2d.Constants.EnemyConstants.*;
 
 public class FastTile extends EnemyTile { // our first enemy class! It moves twice
     public FastTile(Map map, int x, int y) {
         super(map, x, y);
-        this.damage = fastDamage;
-        this.moveSpeed = fastMove;
+        this.damage = Constants.fastDamage;
+        this.moveSpeed = Constants.fastMove;
     }
 
     @Override

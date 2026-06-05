@@ -1,8 +1,6 @@
 import java.util.ArrayList;
 import java.util.Random;
 
-import static Constants.DrawingConstants.*;
-
 public class Map { 
     // creates and stores a large grid of tiles that servers as the map. Basically respomsible for creatiing 
     // everything in the game. It is randomly generated using the seeded random function 
@@ -22,7 +20,7 @@ public class Map {
     public Map(App app, long seed) {
         this.app = app;
         random = new Random(seed);
-        tileGrid = new MapTile[DrawingConstants.windowHeight / DrawingConstants.tileSize][DrawingConstants.windowWidth / DrawingConstants.tileSize];
+        tileGrid = new MapTile[Constants.windowHeight / Constants.tileSize][Constants.windowWidth / Constants.tileSize];
         // y rows of x length
 
         // Generates N points, draws a path from a designated starting point to the closest,

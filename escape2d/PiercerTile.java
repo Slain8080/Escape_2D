@@ -6,8 +6,8 @@ public class PiercerTile extends EnemyTile {
     public PiercerTile(Map map, int x, int y) {
         super(map, x, y);
 
-        this.moveSpeed = Constants.EnemyConstants.piercerMove;
-        this.damage = Constants.EnemyConstants.piercerDamage;
+        this.moveSpeed = Constants.piercerMove;
+        this.damage = Constants.piercerDamage;
         piercingDamgae = true;
     }
     

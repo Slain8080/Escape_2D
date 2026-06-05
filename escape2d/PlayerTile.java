@@ -28,6 +28,18 @@ public class PlayerTile extends EntityTile {
 
         world.app.setPlaying(true);
     }
+    public PlayerTile(Map map, int x, int y, int hp, int shield, ArrayList<ItemTile> items) {
+        super(map, x, y);
+
+        this.items = items;
+        this.hitPoints = hp;
+        this.damage = Constants.baseDamage;
+        this.moveSpeed = Constants.baseSpeed; // never increases rn
+        this.shield = shield;
+        isValid = false;
+
+        world.app.setPlaying(true);
+    }
 
     public void removeItem(ItemTile item) { // removes an item from the list (for when it is used)
         items.remove(item);
@@ -80,10 +92,12 @@ public class PlayerTile extends EntityTile {
         restart.setFont(new Font(Font.MONOSPACED, 0, 25));
         myPanel.add(restart);
 
+        System.out.println("Died and paused");
         int result = JOptionPane.showConfirmDialog(null, myPanel, 
                 "Womp Womp, You Died", JOptionPane.OK_CANCEL_OPTION);
         if (result == JOptionPane.OK_OPTION) {
             world.app.resetGame();
+            world.app.setPlaying(true);
         } else {
             System.exit(0);  // https://stackoverflow.com/questions/22452930/terminating-a-java-program
         }

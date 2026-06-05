@@ -2,12 +2,12 @@
 public abstract class EnemyTile extends EntityTile { // abstract EnemyTile class that enemies can extend to make their creation easier. 
 
     protected int range;
-    protected boolean piercingDamgae;
+    protected boolean piercingDamgage;
 
     public EnemyTile(Map map, int x, int y) {
         super(map, x, y);
         world.app.addEnemy(this); // adds it to the list so its takeTurn() gets called
-        piercingDamgae = false; // default setting to false
+        piercingDamgage = false; // default setting to false
         range = 1;
     }
 
@@ -28,7 +28,7 @@ public abstract class EnemyTile extends EntityTile { // abstract EnemyTile class
     }
 
     public void attack() { // hurt the player
-        world.app.getPlayer().damage(this.damage, piercingDamgae);
+        world.app.getPlayer().damage(this.damage, piercingDamgage);
     }
     
     public char direction() { // computes which direction the enemy should move to approach the character the most rapidly

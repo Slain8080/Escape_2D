@@ -52,8 +52,8 @@ public abstract class EntityTile extends MapTile {
         if (target instanceof EndTile) { // https://www.w3schools.com/java/ref_keyword_instanceof.asp
             if (this instanceof EnemyTile) { } 
             if (this instanceof PlayerTile) {
-                world.app.resetLevel();
-                world.app.setPlaying(false);
+                //world.app.resetLevel();
+                world.app.win();
             }
             return false; // make sure enemies dont delete the end tile, and dont move after reset
         }

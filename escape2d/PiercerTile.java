@@ -8,7 +8,7 @@ public class PiercerTile extends EnemyTile {
 
         this.moveSpeed = Constants.piercerMove;
         this.damage = Constants.piercerDamage;
-        piercingDamgae = true;
+        piercingDamgage = true;
     }
     
     @Override

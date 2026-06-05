@@ -7,6 +7,7 @@ public class RangedTile extends EnemyTile
         super(map, x, y);
         this.damage = Constants.rangeDamage;
         this.moveSpeed =Constants.rangeMove;
+        this.range = 2;
     }
 
     @Override

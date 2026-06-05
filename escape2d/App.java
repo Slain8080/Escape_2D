@@ -89,6 +89,8 @@ public class App extends JPanel implements KeyListener { // the main class, ties
             
         }
         
+        setPlaying(true);
+        
     }
 
     public static void main(String[] args) { // initialize the app
@@ -149,11 +151,11 @@ public class App extends JPanel implements KeyListener { // the main class, ties
         enemiesToAdd.clear();
         enemiesToDelete.clear();
 
-        seed = System.currentTimeMillis(); 
+        seed = System.nanoTime(); 
         map = new Map(this, seed);
-        player.x = map.startTile.x;
-        player.y = map.startTile.y;
 
+        player = new PlayerTile(map, map.startTile.x, map.startTile.y, player.hitPoints, player.shield, new ArrayList(player.items));
+        map.tileGrid[player.y][player.x] = player;
         playing = true;
 
         repaint();
@@ -163,6 +165,7 @@ public class App extends JPanel implements KeyListener { // the main class, ties
         resetLevel();
         player = new PlayerTile(map, map.startTile.x, map.startTile.y);
         map.tileGrid[map.startTile.y][map.startTile.x] = player;
+        playing = true;
         repaint();
     }
 
@@ -198,7 +201,11 @@ public class App extends JPanel implements KeyListener { // the main class, ties
 
     // performs the actual turn when the palyer clicks an action button
     public void actionTurn(char c, boolean fromSave) {
-        if(!playing) return; // freeze the state when daed and not restarted yet
+        if(!playing) // freeze the state when daed and not restarted yet
+        {
+            System.out.println("dead");
+            return;
+        } 
 
         repaint(); // redraw before turn
 
@@ -299,5 +306,24 @@ public class App extends JPanel implements KeyListener { // the main class, ties
 
     public void setPlaying (boolean bool) { // allows setting the state of the game (paused or playing)
         playing = bool;
+    }
+    
+    public void win() {
+        playing = false; // pasue game
+        
+        JPanel myPanel = new JPanel();
+        JLabel restart = new JLabel("Play Again?");
+        restart.setFont(new Font(Font.MONOSPACED, 0, 25));
+        myPanel.add(restart);
+
+        int result = JOptionPane.showConfirmDialog(null, myPanel, 
+                "Victory! Well Done", JOptionPane.OK_CANCEL_OPTION);
+        if (result == JOptionPane.OK_OPTION) {
+            //resetGame();
+            resetLevel();
+            playing = true;
+        } else {
+            System.exit(0); // https://stackoverflow.com/questions/22452930/terminating-a-java-program
+        }
     }
 }

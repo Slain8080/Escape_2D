@@ -1,32 +1,37 @@
 
-public abstract class EnemyTile extends EntityTile {
+public abstract class EnemyTile extends EntityTile { // abstract EnemyTile class that enemies can extend to make their creation easier. 
 
     protected int range;
+    protected boolean piercingDamgae;
 
     public EnemyTile(Map map, int x, int y) {
         super(map, x, y);
-
-        world.app.addEnemy(this);
+        world.app.addEnemy(this); // adds it to the list so its takeTurn() gets called
+        piercingDamgae = false; // default setting to false
+        range = 1;
     }
 
     @Override
-    public void die() {
+    public void die() { // enemies should be removed when killed
         world.app.removeEnemy(this);
     }
 
-    public void takeTurn() {
+    @Override
+    public void takeTurn() { // enemies need to take turns to be interesting
         if (world.app.getPlayer().getDistance(this) > range) {
-            move(direction());
+            for (int i = 1; i <= moveSpeed; i++) {
+                move(direction()); 
+            }
         } else {
-            attack();
+            attack(); 
         }
     }
 
-    public void attack() {
-        world.app.getPlayer().damage(this.damage);
+    public void attack() { // hurt the player
+        world.app.getPlayer().damage(this.damage, piercingDamgae);
     }
     
-    public char direction() {
+    public char direction() { // computes which direction the enemy should move to approach the character the most rapidly
         PlayerTile player = world.app.getPlayer();
         char dir ='N';
 
@@ -34,22 +39,22 @@ public abstract class EnemyTile extends EntityTile {
         int dx = this.x - player.x;
 
         // X X P
-        // X E X
         // X X X
-        // dy = 1 : Move Up 
+        // X E X
+        // dy = 2 : Move Up (Chosen as 2 > 1)
         // dx = -1 : Move Right
 
-        if (dy >= dx) {
+        if (Math.abs(dy) >= Math.abs(dx)) { // does not go around walls, allowing you to outskill fasts!
             if(dy > 0) {
-                dir='U';
+                dir = 'W';
             } else if(dy < 0) {
-                dir='D';
+                dir = 'S';
             }
-        } else if (dx > dy) {
+        } else {
             if(dx > 0) {
-                dir='L';
+                dir = 'A';
             } if(dx < 0) {
-                dir='R';
+                dir = 'D';
             }
         }
         return dir;

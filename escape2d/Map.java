@@ -1,6 +1,11 @@
 import java.util.ArrayList;
 import java.util.Random;
-public class Map {
+
+import static Constants.DrawingConstants.*;
+
+public class Map { 
+    // creates and stores a large grid of tiles that servers as the map. Basically respomsible for creatiing 
+    // everything in the game. It is randomly generated using the seeded random function 
 
     // (0, 0) (1, 0) (2, 0) (3, 0) ... (30, 0)
     // (0, 1) (1, 1) (2, 1) (3, 1) ... (30, 1)
@@ -25,7 +30,7 @@ public class Map {
         // fills the rest of the tiles in based off proximity to the path
 
         int n = random.nextInt(5) + 5; // the number of points on the path for this map, max 10, min 5. 
-        ArrayList<Point> keyPoints = new ArrayList<>();
+        ArrayList<Point> keyPoints = new ArrayList<>(); // the keypoints are stored for generating the rest of the map around them
         for (int pointID = 0; pointID < n; pointID ++) {
             Point pt = new Point(random.nextInt((int)(tileGrid[0].length * 0.70)) + 3, random.nextInt((int)(tileGrid.length * 0.70)) + 3); // avoids edges
             
@@ -45,7 +50,7 @@ public class Map {
 
         n = keyPoints.size(); // avoid issues arising from removal of duplicate points
 
-        // bubble sort by Y, from top to bottom (no turns in the path, but works)
+        // bubble sort by Y, from top to bottom, so we can generate row by row
         for (int i = 0; i < n; i ++) {
             for (int j = 1; j < n - i; j++) {
                 if (keyPoints.get(j - 1).y > keyPoints.get(j).y) {
@@ -56,8 +61,8 @@ public class Map {
             }
         } 
 
-        startTile = keyPoints.get(0);
-        endTile = keyPoints.get(n - 1);
+        startTile = keyPoints.get(0); // saves start tile info for later, to place the player there
+        endTile = keyPoints.get(n - 1); // saves this so it can make the end tile an EndTile
 
         // Setting Array of MapTile types
         for (int i = 1; i < keyPoints.size(); i++) { 
@@ -74,7 +79,7 @@ public class Map {
 
             for (int y = startY; y < endY; y++) { // for each set of rows from keyPoint to keyPoint – 
                 for (int x = 0; x < tileGrid[y].length; x++) { // – fill each tile –
-                    Point point = new Point(x, y);
+                    Point point = new Point(x, y); // just to make it a bit more legible
                     double dist = distFromLine(oldPoint, newPoint, point); // – according to how far it is from the path
 
                     if (x == 0 || x == tileGrid[y].length - 1 || y == 0 || y == tileGrid.length - 1) {
@@ -86,14 +91,16 @@ public class Map {
                         tileGrid[y][x] = new EmptyTile(this, x, y); // guarantee a reasonably clear path through
                     } else if (dist < 12) {
                         double roll = random.nextDouble();
-                        if (roll < 0.05 * (1.0 / 2.0)) { // chance to be a Fast
+                        if (roll < 0.05 * (1.0 / 3.0)) { // chance to be a Fast
                             tileGrid[y][x] = new FastTile(this, x, y);
-                        } else if (roll < 0.05 * (2.0 / 2.0)) {  // Chance to be a Ranged
+                        } else if (roll < 0.05 * (2.0 / 3.0)) {  // Chance to be a Ranged
                             tileGrid[y][x] = new RangedTile(this, x, y);
+                        } else if (roll < 0.05 * (3.0 / 3.0)) {  // Chance to be a Piercer
+                            tileGrid[y][x] = new PiercerTile(this, x, y);
                         } else if (roll < (0.05) + (0.010 * (1.0 / 2.0))) { // Chance to be an item 
                             tileGrid[y][x] = new FoodTile(this, x, y);
                         } else if (roll < (0.05) + (0.010 * (2.0 / 2.0))) { // Chance to be an item 
-                            tileGrid[y][x] = new SwordTile(this, x, y);
+                            tileGrid[y][x] = new ShieldTile(this, x, y);
                         } else if (roll < 0.30) { // Chance to be a wall
                             tileGrid[y][x] = new WallTile(this, x, y);
                         } else {

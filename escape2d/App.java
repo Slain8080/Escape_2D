@@ -1,17 +1,24 @@
- 
+//https://en.wikipedia.org/wiki/Static_import#:~:text=Static%20import%20is%20a%20feature,the%20field%20has%20been%20defined, 
+//https://docs.oracle.com/javase/8/docs/technotes/guides/language/static-import.html
+import static Constants.DrawingConstants.*; 
+
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
-
+import java.io.*;
+import java.util.Scanner;
 import javax.swing.*;
 
-public class App extends JPanel implements KeyListener {
+public class App extends JPanel implements KeyListener { // the main class, ties everything else together to draw, update. etc.
 
     private final JFrame frame;
-
-    private long seed;
+    private Save saveSystem;
+    private long seed; // the number we initialize our Random with, so that the map is reproducible and can be reconstructed from a saved seed
     private PlayerTile player;
     private Map map;
+
+    private boolean playing = true;
+    private boolean drawItem = false; // changes graphics a bit to signify use of item
 
     private final ArrayList<EnemyTile> enemies; // list of enemies that will have enemies added and removed often
     private final ArrayList<EnemyTile> enemiesToAdd; // list of enemies to add (for avoiding issues by editing main list in several files at once) 
@@ -19,16 +26,24 @@ public class App extends JPanel implements KeyListener {
 
     public App() { // initialize everything, and set up JTextArea, JPanel (this) and JFrame 
 
-        // TODO check saves first 
-
         enemies = new ArrayList<>(); // init enemy list 
         enemiesToAdd = new ArrayList<>(); 
         enemiesToDelete = new ArrayList<>(); 
 
-        // https://stackoverflow.com/questions/12458383/java-random-numbers-using-a-seed 
-        seed = System.nanoTime(); // gets a very random number for initializing the seed uniquely every time
-        map = new Map(this, seed); // needs to be after enemies so it can spawn them, and before player so it can spawn (needs starting tile)
+        try {
+            FileReader file = new FileReader(Save.saveFile);
+            Scanner sc = new Scanner(file);
+            if(sc.hasNextLong()) {
+                seed=sc.nextLong(); // check for a seed, otherwise generate one
+            } else {
+                seed = System.nanoTime();
+                // https://stackoverflow.com/questions/12458383/java-random-numbers-using-a-seed 
+                // gets a very random number for initializing the seed uniquely every time
+            }
+            sc.close();
+        } catch (Exception e) { }
 
+        map = new Map(this, seed); 
         player = new PlayerTile(map, map.startTile.x, map.startTile.y); // init player 
         map.tileGrid[map.startTile.y][map.startTile.x] = player; // place player on start tile of the map
 
@@ -41,46 +56,58 @@ public class App extends JPanel implements KeyListener {
 
         addKeyListener(this);
         
-        JTextArea guide = new JTextArea(DrawingConstants.instructions);
-        guide.setSize(DrawingConstants.windowWidth - DrawingConstants.borderThickness * 2, DrawingConstants.instructionsBoxHeight);
+        JTextArea guide = new JTextArea(instructions);
+        guide.setSize(windowWidth - borderThickness * 2, instructionsBoxHeight);
         guide.setLineWrap(true);
         guide.setEditable(false);
         guide.setBackground(Color.LIGHT_GRAY);
         guide.setBounds(
-            2 * DrawingConstants.borderThickness, 
-            DrawingConstants.totalHeight - DrawingConstants.instructionsBoxHeight - 2 * DrawingConstants.borderThickness, 
-            DrawingConstants.windowWidth - DrawingConstants.borderThickness * 2, 
-            DrawingConstants.instructionsBoxHeight - 2 * DrawingConstants.borderThickness
+            2 * borderThickness, 
+            totalHeight - instructionsBoxHeight - 2 * borderThickness, 
+            windowWidth - borderThickness * 2, 
+            instructionsBoxHeight - 2 * borderThickness
         );
         Font font = new Font(Font.MONOSPACED, Font.BOLD, 25);
         guide.setFont(font);
         
         add(guide); 
-        setSize(DrawingConstants.totalWidth, DrawingConstants.totalHeight);
+        setSize(totalWidth, totalHeight);
 
         frame = new JFrame("Escape2D");
-        frame.setSize(DrawingConstants.totalWidth, DrawingConstants.totalHeight + 1);
+        frame.setSize(totalWidth, totalHeight + 1);
         frame.add(this);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
         frame.setVisible(true);
+
+        try {
+            FileReader file = new FileReader(Save.saveFile);
+            Scanner sc=new Scanner(file);
+            if(sc.hasNextLong()) {
+                saveSystem.loadSave(this); // try and load the save from the rile if it exists
+            } 
+            sc.close();
+        } catch (Exception e) {
+            
+        }
+        
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) { // initialize the app
         new App();
     }
 
     @Override
-    public void paintComponent(Graphics g) { 
+    public void paintComponent(Graphics g) {  // draw everything
         super.paintComponent(g);
 
         // Draw Borders, UI, Etc
         g.setColor(Color.CYAN);
-        g.drawRect(0, 0, DrawingConstants.totalWidth - 15, DrawingConstants.totalHeight - 37);
-        g.drawRect(1, 1, DrawingConstants.totalWidth - 16, DrawingConstants.totalHeight - 16);
-        g.drawRect(DrawingConstants.borderThickness, DrawingConstants.borderThickness, DrawingConstants.windowWidth, DrawingConstants.windowHeight);
-        g.drawRect(DrawingConstants.borderThickness - 1, DrawingConstants.borderThickness - 1, DrawingConstants.windowWidth + 2, DrawingConstants.windowHeight + 2);
-        g.drawRect(DrawingConstants.borderThickness * 2, DrawingConstants.windowHeight + DrawingConstants.borderThickness * 3, DrawingConstants.windowWidth - DrawingConstants.borderThickness * 2, DrawingConstants.instructionsBoxHeight - DrawingConstants.borderThickness * 2);
+        g.drawRect(0, 0, totalWidth - 15, totalHeight - 37);
+        g.drawRect(1, 1, totalWidth - 16, totalHeight - 16);
+        g.drawRect(borderThickness, borderThickness, windowWidth, windowHeight);
+        g.drawRect(borderThickness - 1, borderThickness - 1, windowWidth + 2, windowHeight + 2);
+        g.drawRect(borderThickness * 2, windowHeight + borderThickness * 3, windowWidth - borderThickness * 2, instructionsBoxHeight - borderThickness * 2);
         
         // Draw Map -- Includes Enemies, Player, Items, Tiles
         for (MapTile[] tileRow : map.tileGrid) {
@@ -88,18 +115,38 @@ public class App extends JPanel implements KeyListener {
                 tile.draw(g); 
             }
         }
+
+        if (drawItem) {
+            MapTile.drawTile(g, player.x, player.y, Color.CYAN);
+            drawItem = false;
+        }
+
+        // drawing health bar
+        g.setColor(Color.RED);
+        g.drawRect(borderThickness, borderThickness, 5 * tileSize, tileSize);
+        for (int x = 0; x < player.getHitPoints(); x ++) {
+            MapTile.drawTile(g, x, 0, Color.RED);
+        }
+
+        for (int x = 0; x < player.shield; x ++) {
+            MapTile.drawTile(g, x + 5, 0, Color.CYAN);
+        }
     }
 
-    private void resolveEnemySpawnAndDeath() { // only called once at the start of each tick, so no adding things from several files at once
+    // removes/adds enemies as needed so they die/appear and take turns
+    public void resolveEnemySpawnAndDeath() { // only called once at the start of each tick, so no adding things from several files at once
         for (EnemyTile e : enemiesToDelete) {
             enemies.remove(e);
         }
         for (EnemyTile e : enemiesToAdd) {
             enemies.add(e);
         }
+
+        enemiesToAdd.clear();
+        enemiesToDelete.clear();
     }
 
-    private void resetLevel() { // resets the level/map when you beat the previous one
+    public void resetLevel() { // resets the level/map when you beat the previous one
         enemies.clear();
         enemiesToAdd.clear();
         enemiesToDelete.clear();
@@ -109,96 +156,131 @@ public class App extends JPanel implements KeyListener {
         player.x = map.startTile.x;
         player.y = map.startTile.y;
 
-        // TODO Write new seed to save, and all items on char from last level
-    }
-
-    public void resetGame() { // for when you die, deletes the player too not just the map
-        resetLevel();
-        player = new PlayerTile(map, map.startTile.x, map.startTile.y);
-    }
-
-    public void keyPressed(KeyEvent e) {
-        int code = e.getKeyCode();
-
-        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before turn
-
-        boolean success = true;
-        switch (code) {
-            case KeyEvent.VK_A : {
-                success = player.move('L');
-                Save.actionSave(code);
-                break;
-            } case KeyEvent.VK_D : {
-                success = player.move('R');
-                Save.actionSave(code);
-                break;
-            } case KeyEvent.VK_W : {
-                success = player.move('U');
-                Save.actionSave(code);
-                break;
-            } case KeyEvent.VK_S : {
-                success = player.move('D');
-                Save.actionSave(code);
-                break;
-            } case KeyEvent.VK_J : { 
-                if (player.items.isEmpty())
-                    success = false;
-                else { 
-                    player.items.get(0).use();
-                    Save.actionSave(code);
-                }
-                break;
-            } case KeyEvent.VK_K : {
-                if (player.items.size() <= 2)
-                    success = false;
-                else {
-                    player.items.get(1).use();
-                    Save.actionSave(code); 
-                }
-                break;
-            } case KeyEvent.VK_L : {
-                if (player.items.size() <= 3)
-                    success = false;
-                else {
-                    player.items.get(2).use();
-                    Save.actionSave(code);
-                }
-                break;
-            }
-        }
-
-        if (player.getDistance(map.endTile.x, map.endTile.y) <= 1) {
-            resetLevel();
-        }
-
-        if (success) {
-            for(EnemyTile enemy : enemies) {
-                enemy.takeTurn();
-            }
-        }
+        playing = true;
 
         repaint();
     }
 
-    public void keyReleased(KeyEvent e) {
+    public void resetGame() { // for when you die, resets the player too not just the map
+        resetLevel();
+        player = new PlayerTile(map, map.startTile.x, map.startTile.y);
+        map.tileGrid[map.startTile.y][map.startTile.x] = player;
+        repaint();
+    }
+
+    public void keyPressed(KeyEvent e) { // reads the keys pressed and passes them to the action interpreter
+        // we use a second method so that we can more easily store the info for redoing the save in a text file
+        int code = e.getKeyCode();
+
+        switch (code) {
+            case KeyEvent.VK_A : {
+                actionTurn('A', false);
+                break;
+            } case KeyEvent.VK_D : {
+                actionTurn('D', false);
+                break;
+            } case KeyEvent.VK_W : {
+                actionTurn('W', false);
+                break;
+            } case KeyEvent.VK_S : {
+                actionTurn('S', false);
+                break;
+            } case KeyEvent.VK_J : { 
+                actionTurn('J', false);
+                break;
+            } case KeyEvent.VK_K : {
+                actionTurn('K', false);
+                break;
+            } case KeyEvent.VK_L : {
+                actionTurn('L', false);
+                break;
+            }
+        }
+    }
+
+    // performs the actual turn when the palyer clicks an action button
+    public void actionTurn(char c, boolean fromSave) {
+        if(!playing) return; // freeze the state when daed and not restarted yet
+
+        repaint(); // redraw before turn
+
+        boolean success = true; // this var exists to ensure enemies only move if the player presses a valid button
+        switch (c) {
+            case 'A' : {
+                success = player.move('A'); // move returns whether it succeeded in moving to make this line work
+                break;
+            } case 'D' : {
+                success = player.move('D');
+                break;
+            } case 'W' : {
+                success = player.move('W');
+                break;
+            } case 'S' : {
+                success = player.move('S');
+                break;
+            } case 'J' : { 
+                if (player.items.isEmpty())
+                    success = false;
+                else { 
+                    player.items.get(0).use(); // make sure you have the items to use
+                }
+                break;
+            } case 'K' : {
+                if (player.items.size() <= 2)
+                    success = false;
+                else {
+                    player.items.get(1).use();
+                }
+                break;
+            } case 'L' : {
+                if (player.items.size() <= 3)
+                    success = false;
+                else {
+                    player.items.get(2).use();
+                }
+                break;
+            }
+        }
+
+        
+        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before they move
+
+        if (success) {
+            for (EnemyTile enemy : new ArrayList<>(enemies)) { // using enemies was able to call reset game, wiping enemies, causing a concurrentModificationException
+                if (enemies.contains(enemy))
+                    enemy.takeTurn();
+            }
+
+            if(!fromSave) 
+                Save.actionSave(c);
+        }
+
+        resolveEnemySpawnAndDeath(); // deal with enemy deaths/spawns before we move again
+
+        repaint();
+    }
+
+    public void keyReleased(KeyEvent e) { // mandatory extension of abstract method in KeyListener interface
 
     }
 
-    public void keyTyped(KeyEvent e) {
+    public void keyTyped(KeyEvent e) { // same as previous method
 
     }
 
-    public long getSeed() {
+    public long getSeed() { // getter method for seed for the savefile
         return seed;
     }
 
-    public void setSeed(long s) {
+    public void setSeed(long s) { // can set the seed, also for savefile
         this.seed=s;
     }
 
-    public PlayerTile getPlayer()
-    {
+    public PlayerTile getPlayer() { // gets the player so enemies can interact with it esaily 
         return player;
+    }
+    public ArrayList<EnemyTile> getEnemies() { // gets the arraylist of enemies
+        return enemies;
     }
 
     public void removeEnemy(EnemyTile enemy) { // schedule removing enemies for next tick
@@ -209,8 +291,15 @@ public class App extends JPanel implements KeyListener {
         enemiesToAdd.add(enemy);
     }
 
-    public Map getMap()
-    {
+    public Map getMap() { // returns the map belonging to the app
         return map;
+    }
+
+    public void useItem() { // makes item usage draw
+        drawItem = true;
+    }
+
+    public void setPlaying (boolean bool) { // allows setting the state of the game (paused or playing)
+        playing = bool;
     }
 }

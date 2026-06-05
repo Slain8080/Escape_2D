@@ -2,15 +2,16 @@ package escape2d;
 
 import java.io.*;
 import java.util.*;
-import java.awt.event.*;
+/*Save is reponsible for managing the savefile textfile that allpws us to reconstruct the map as it was when the program was last
+closed on the device. */
 public class Save
 {
     private App app;
     protected static String saveFile = "Esc2DSaveFile.txt";
-    public Save(App app) {
+
+    public Save(App app) { // constructor takes app so it can use it to reference all the other classes belonging to app
         this.app = app;
-        try
-        {
+        try {
             PrintWriter save = new PrintWriter(saveFile);
             save.println(app.getSeed());
             save.close();
@@ -19,8 +20,7 @@ public class Save
     }
 
 
-    public static void actionSave(char c)
-    {
+    public static void actionSave(char c) { // saves an action to the text file
         try {
             FileReader file=new FileReader(saveFile);
             Scanner sc=new Scanner(file);
@@ -37,15 +37,12 @@ public class Save
         }
     }
 
-    public void loadSave(App world)
-    {
-        try 
-        {
+    public void loadSave(App world) { // reads the save file
+        try {
             FileReader file=new FileReader(saveFile);
             Scanner sc=new Scanner(file);
             sc.nextLong();
-            while(sc.hasNext())
-            {
+            while(sc.hasNext()) {
                 app.actionTurn(sc.next().charAt(0), true);
             }
             sc.close();

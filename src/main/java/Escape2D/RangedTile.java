@@ -3,7 +3,7 @@ package escape2d;
 import java.awt.*;
 import static escape2d.Constants.EnemyConstants.*;
 
-public class RangedTile extends EnemyTile
+public class RangedTile extends EnemyTile // this enemy has 2 range, making it impossible to avoid taking damage, you must flee these
 {
     public RangedTile(Map map, int x, int y) {
         super(map, x, y);
@@ -14,26 +14,6 @@ public class RangedTile extends EnemyTile
 
     @Override
     public void draw(Graphics g) {
-        drawTile(g, x, y, Color.MAGENTA);
+        drawTile(g, x, y, Color.MAGENTA); // overrides drawing to change its colour
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//67 Courtesy of Lucas Thomas
-// putting the 'L' in Lucas Thomas

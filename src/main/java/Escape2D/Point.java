@@ -1,6 +1,6 @@
 package escape2d;
 
-public class Point {
+public class Point { // simple point class to make the map logic a bit easier
     public int x;
     public int y;
 

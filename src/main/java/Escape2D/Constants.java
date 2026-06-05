@@ -1,21 +1,25 @@
 package escape2d;
 
 @SuppressWarnings("naming")
-public class Constants {
+public class Constants { // a class to store all the static game elements like enemy and player starting stats, and frame dimensions
     // PLAYER Constants
     public class PlayerConstants { 
-        public final static int baseHealth = 200;
+        public final static int baseHealth = 5;
         public final static int baseDamage = 100;
         public final static int baseSpeed = 1;
     }
 
     // ENEMY Constants
     public class EnemyConstants {
-        public final static int fastDamage = 1;
-        public final static int rangeDamage = 1;
+        public final static int fastDamage = 1,
+                                piercerDamage = 1,
+                                rangeDamage = 1;
 
-        public final static int fastMove = 1;
-        public final static int rangeMove = 1;
+        public final static int fastMove = 2, 
+                                piercerMove = 1,
+                                rangeMove = 1;
+
+        
     }
 
     // DRAWING CONSTANTS

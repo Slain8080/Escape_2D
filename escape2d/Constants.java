@@ -17,7 +17,7 @@ public class Constants { // a class to store all the static game elements like e
 
     // DRAWING CONSTANTS
     public final static String instructions = "\t\tWELCOME TO ESCAPE2D!\n" + 
-                                              "  -  Get to the Yellow Tile to Escape\n" +
+                                              "  -  Get to the YELLOW Tile to Escape (You are DARK BLUE)\n" +
                                               "  -  Turns are MOVING or USING AN ITEM\n" +
                                               "  -  Use WASD to MOVE\n" + 
                                               "  -  Use JKL to USE ITEMS \n" + 

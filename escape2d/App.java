@@ -312,12 +312,12 @@ public class App extends JPanel implements KeyListener { // the main class, ties
         playing = false; // pasue game
         
         JPanel myPanel = new JPanel();
-        JLabel restart = new JLabel("Play Again?");
+        JLabel restart = new JLabel("Proceed...");
         restart.setFont(new Font(Font.MONOSPACED, 0, 25));
         myPanel.add(restart);
 
         int result = JOptionPane.showConfirmDialog(null, myPanel, 
-                "Victory! Well Done", JOptionPane.OK_CANCEL_OPTION);
+                "Escape?...", JOptionPane.OK_CANCEL_OPTION);
         if (result == JOptionPane.OK_OPTION) {
             //resetGame();
             resetLevel();

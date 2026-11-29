@@ -26,7 +26,6 @@ Since enemies path towards you, this system allows you to manipulate them into e
 Although there is no way to truly *win*, reaching the bright yellow tile (the exit) is the goal. When you do, you are prompted to proceed (or quit the game), taking you to the next map. This map is generated in the same way with a new seed, but you keep your health, shield, and items. This means you eventually run out of luck and die, but allows a good strategy to have a more lasting impact than it would if you were reset every clear. 
 
 <img width="926" height="568" alt="Exiting the room" src="https://github.com/user-attachments/assets/d565ac9b-7b3f-4a71-854b-c1521e730b21" />
-<img width="926" height="568" alt="Shield item" src="https://github.com/user-attachments/assets/c38833e1-f13c-4849-a565-9b11e678b7ca" />
 <img width="926" height="568" alt="Death screen" src="https://github.com/user-attachments/assets/8038df91-30dd-4f6d-942a-342d217847e5" />
 
 **Contributions: **

@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=EntityTile
+comment1.params=map\ x\ y
+comment1.target=EntityTile(Map,\ int,\ int)
+comment2.params=
+comment2.target=void\ die()
+comment3.params=dir
+comment3.target=boolean\ move(char)
+comment3.text=\n\ \ \ \ Multifunctional\ method\ that\ simultaneously\ checks\ movement\ validity,\ carries\ out\ the\ movement\ actions,\ \n\ \ \ \ and\ calls\ to\ reset\ level\ when\ appropriate.\ This\ function\ uses\ the\ boolean\ operator\ instanceof\ to\ check\ if\ \n\ \ \ \ the\ object\ of\ an\ extending\ class\ is\ a\ player\ or\ enemy\ to\ adjust\ behaviours\ around\ certain\ tiles\ (items,\ the\ endTile)\n
+numComments=4

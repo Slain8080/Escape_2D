@@ -1,0 +1,19 @@
+#BlueJ class context
+comment0.target=MapTile
+comment1.params=world\ x\ y
+comment1.target=MapTile(Map,\ int,\ int)
+comment2.params=g
+comment2.target=void\ draw(java.awt.Graphics)
+comment3.params=
+comment3.target=void\ take()
+comment4.params=
+comment4.target=void\ takeTurn()
+comment5.params=
+comment5.target=void\ use()
+comment6.params=
+comment6.target=int\ getX()
+comment7.params=
+comment7.target=int\ getY()
+comment8.params=g\ x\ y\ colour
+comment8.target=void\ drawTile(java.awt.Graphics,\ int,\ int,\ java.awt.Color)
+numComments=9

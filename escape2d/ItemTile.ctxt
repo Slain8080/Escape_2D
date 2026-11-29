@@ -1,0 +1,11 @@
+#BlueJ class context
+comment0.target=ItemTile
+comment1.params=map\ x\ y
+comment1.target=ItemTile(Map,\ int,\ int)
+comment2.params=
+comment2.target=void\ take()
+comment3.params=
+comment3.target=void\ use()
+comment4.params=g
+comment4.target=void\ draw(java.awt.Graphics)
+numComments=5
